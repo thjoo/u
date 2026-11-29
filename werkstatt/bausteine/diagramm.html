@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CO2 pro Kopf</title>
+<link href="stil.css" rel="stylesheet">
+<style>
+  body { background: #fbfaf7; overflow: auto; }
+  main { max-width: 1100px; margin: 0 auto; padding: 56px 24px 110px; }
+  h2 { color: var(--akzent); margin: 0 0 4px; font-size: clamp(22px, 3vw, 32px); }
+  .unter { color: var(--leise); margin: 0 0 16px; }
+  #grafik svg { width: 100%; height: auto; overflow: visible; }
+  .steuer { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+  .steuer button { font: inherit; font-size: 15px; padding: 8px 14px; border-radius: 6px; border: 1px solid #c7ced8; background: #fff; cursor: pointer; }
+  .steuer button.haupt { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+</style>
+</head>
+<body>
+<a class="zurueck" href="./">Alle Bausteine</a>
+<main>
+  <h2 id="frage">Wer stösst wie viel CO₂ aus?</h2>
+  <p class="unter">Tonnen CO₂ pro Person und Jahr, aus fossilen Brennstoffen und Industrie, 1950 bis heute</p>
+  <div id="grafik"></div>
+</main>
+<div class="steuer">
+  <button id="zurueck">‹ Zurück</button>
+  <button id="weiter" class="haupt">Weiter ›</button>
+</div>
+<div class="quelle" style="color:#333;background:rgba(255,255,255,.8)" id="quelle"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js"></script>
+<script>
+  const NAMEN = { World: 'Welt', Switzerland: 'Schweiz', 'United States': 'USA', China: 'China', India: 'Indien', Germany: 'Deutschland' };
+  const FARBEN = { Welt: '#1b2430', Schweiz: '#e2574c', USA: '#2f80ed', China: '#f2a900', Indien: '#27ae60', Deutschland: '#8e5bd8' };
+  // Schritte: welche Linien sichtbar sind
+  const SCHRITTE = [['Welt'], ['Welt', 'Schweiz'], ['Welt', 'Schweiz', 'USA'], ['Welt', 'Schweiz', 'USA', 'China'],
+                    ['Welt', 'Schweiz', 'USA', 'China', 'Indien'], ['Welt', 'Schweiz', 'USA', 'China', 'Indien', 'Deutschland']];
+  let n = 0, daten = [];
+
+  function zeichne() {
+    const zeigen = new Set(SCHRITTE[n]);
+    const d = daten.filter(x => zeigen.has(x.land));
+    const letzte = d3.groups(d, x => x.land).map(([, w]) => w[w.length - 1]);
+    const breite = document.getElementById('grafik').clientWidth;
+    const p = Plot.plot({
+      width: breite, height: Math.max(280, Math.min(560, breite * 0.55, innerHeight - 290)), marginRight: 110,
+      style: { fontSize: '14px', background: 'transparent' },
+      x: { label: null, tickFormat: 'd', domain: [1950, d3.max(daten, x => x.jahr)] },
+      y: { label: 't CO₂ pro Kopf', grid: true, domain: [0, 23] },
+      marks: [
+        Plot.ruleY([0]),
+        Plot.line(d, { x: 'jahr', y: 't', stroke: x => FARBEN[x.land], strokeWidth: x => x.land === 'Schweiz' ? 3.5 : 2.2 }),
+        Plot.dot(letzte, { x: 'jahr', y: 't', fill: x => FARBEN[x.land], r: 4 }),
+        Plot.text(letzte, { x: 'jahr', y: 't', text: x => `${x.land} ${x.t.toFixed(1)}`, dx: 8, textAnchor: 'start', fill: x => FARBEN[x.land], fontWeight: 600 }),
+        Plot.tip(d, Plot.pointerX({ x: 'jahr', y: 't', title: x => `${x.land}, ${x.jahr}: ${x.t.toFixed(1)} t` })),
+      ],
+    });
+    const g = document.getElementById('grafik'); g.replaceChildren(p);
+    document.getElementById('weiter').textContent = n < SCHRITTE.length - 1 ? `Weiter › (${n + 1}/${SCHRITTE.length})` : 'Fertig';
+  }
+
+  fetch('daten/co2_pro_kopf.json').then(r => r.json()).then(j => {
+    daten = j.daten.map(x => ({ ...x, land: NAMEN[x.land] || x.land }));
+    document.getElementById('quelle').textContent = j.quelle + ' · Darstellung: Observable Plot';
+    zeichne();
+  });
+  document.getElementById('weiter').onclick = () => { if (n < SCHRITTE.length - 1) { n++; zeichne(); } };
+  document.getElementById('zurueck').onclick = () => { if (n > 0) { n--; zeichne(); } };
+  document.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('weiter').click(); }
+    if (e.key === 'ArrowLeft') document.getElementById('zurueck').click();
+  });
+  addEventListener('resize', () => daten.length && zeichne());
+</script>
+</body>
+</html>

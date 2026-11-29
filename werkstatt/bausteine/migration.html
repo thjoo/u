@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fluchtbewegungen 2024</title>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" rel="stylesheet">
+<link href="stil.css" rel="stylesheet">
+</head>
+<body>
+<div id="karte"></div>
+<div class="titel">
+  <h1>Wohin Menschen fliehen</h1>
+  <p>Flüchtlinge nach Herkunfts- und Aufnahmeland, Stand Ende 2024. Pfeildicke = Anzahl Personen. Beim Herauszoomen fasst die Karte Länder zu Regionen zusammen.</p>
+  <div class="knoepfe" id="filter"></div>
+</div>
+<div class="tipp" id="tipp"></div>
+<a class="zurueck" href="./">Alle Bausteine</a>
+<div class="quelle" id="quelle"></div>
+
+<script src="token.js"></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
+<script type="module">
+  import { MapboxOverlay } from 'https://esm.sh/@deck.gl/mapbox@9.4.1?deps=@deck.gl/core@9.4.1,@deck.gl/layers@9.4.1,@deck.gl/extensions@9.4.1,@luma.gl/core@9.4.2,@luma.gl/engine@9.4.2,@luma.gl/shadertools@9.4.2,@luma.gl/webgl@9.4.2,@luma.gl/gpgpu@9.4.2';
+  import { FlowmapLayer } from 'https://esm.sh/@flowmap.gl/layers@9.5.0?deps=@deck.gl/core@9.4.1,@deck.gl/layers@9.4.1,@deck.gl/extensions@9.4.1,@luma.gl/core@9.4.2,@luma.gl/engine@9.4.2,@luma.gl/shadertools@9.4.2,@luma.gl/webgl@9.4.2,@luma.gl/gpgpu@9.4.2';
+
+  const daten = await (await fetch('daten/migration_2024.json')).json();
+  document.getElementById('quelle').textContent = daten.quelle;
+  const name = Object.fromEntries(daten.locations.map(l => [l.id, l.name]));
+  const fmt = new Intl.NumberFormat('de-CH');
+
+  const FILTER = [['alle', 'Alle'], ['SYR', 'Syrien'], ['UKR', 'Ukraine'], ['AFG', 'Afghanistan'], ['SDN', 'Sudan'], ['CHE', 'Aufnahme Schweiz']];
+  let wahl = 'alle';
+  const box = document.getElementById('filter');
+  box.innerHTML = FILTER.map(([k, t]) => `<button data-k="${k}" class="${k === wahl ? 'an' : ''}">${t}</button>`).join('');
+
+  mapboxgl.accessToken = window.MAPBOX_TOKEN;
+  const map = new mapboxgl.Map({ container: 'karte', style: 'mapbox://styles/mapbox/dark-v11', center: [30, 25], zoom: 1.8, projection: 'mercator', language: 'de' });
+  const overlay = new MapboxOverlay({ interleaved: false, layers: [] });
+  map.addControl(overlay);
+  const tipp = document.getElementById('tipp');
+
+  function zeichne() {
+    const flows = daten.flows.filter(f => wahl === 'alle' ? true : wahl === 'CHE' ? f.dest === 'CHE' : f.origin === wahl);
+    overlay.setProps({ layers: [ new FlowmapLayer({
+      id: 'fluchten-' + wahl,
+      data: { locations: daten.locations, flows },
+      pickable: true,
+      darkMode: true,
+      colorScheme: 'Teal',
+      clusteringEnabled: wahl === 'alle',
+      adaptiveScalesEnabled: true,
+      animationEnabled: false,
+      locationTotalsEnabled: true,
+      getLocationId: l => l.id, getLocationLat: l => l.lat, getLocationLon: l => l.lon, getLocationName: l => l.name,
+      getFlowOriginId: f => f.origin, getFlowDestId: f => f.dest, getFlowMagnitude: f => f.count,
+      onHover: info => {
+        const o = info.object;
+        if (!o) { tipp.style.display = 'none'; return; }
+        let t = '';
+        if (o.type === 'flow') t = `${o.origin?.name ?? name[o.origin?.id] ?? ''} → ${o.dest?.name ?? name[o.dest?.id] ?? ''}: ${fmt.format(o.count)} Personen`;
+        else if (o.type === 'location') t = `${o.name}: ${fmt.format(o.totals?.incomingCount ?? 0)} aufgenommen, ${fmt.format(o.totals?.outgoingCount ?? 0)} geflohen`;
+        if (!t) { tipp.style.display = 'none'; return; }
+        tipp.textContent = t; tipp.style.display = 'block';
+        tipp.style.left = info.x + 12 + 'px'; tipp.style.top = info.y + 12 + 'px';
+      },
+    }) ] });
+  }
+
+  box.onclick = e => {
+    const k = e.target.dataset.k; if (!k) return;
+    wahl = k; box.querySelectorAll('button').forEach(b => b.classList.toggle('an', b.dataset.k === k)); zeichne();
+  };
+  map.on('load', zeichne);
+</script>
+</body>
+</html>

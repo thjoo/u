@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kartenvergleich Eiszeit</title>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" rel="stylesheet">
+<link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.css" rel="stylesheet">
+<link href="stil.css" rel="stylesheet">
+<style>
+  .etikett { position: absolute; bottom: 40px; z-index: 10; font-size: 15px; font-weight: 600; color: #fff;
+             background: rgba(0,0,0,.55); padding: 5px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div id="vergleich" class="vollbild">
+  <div id="links" class="vollbild"></div>
+  <div id="rechts" class="vollbild"></div>
+</div>
+<div class="titel">
+  <h1>Zürich in der letzten Eiszeit</h1>
+  <p>Schieber ziehen. Beide Karten bewegen sich gemeinsam: zoomen, verschieben, mit Rechtsklick drehen.</p>
+  <div class="knoepfe">
+    <button data-ort="8.55,47.30,9">Zürich</button>
+    <button data-ort="8.25,47.05,9">Luzern</button>
+    <button data-ort="7.45,46.95,9">Bern</button>
+    <button data-ort="8.2,46.8,7.4">ganze Schweiz</button>
+  </div>
+</div>
+<div class="etikett" style="left:16px">Letzte Eiszeit, vor rund 20 000 Jahren</div>
+<div class="etikett" style="right:16px">Heute</div>
+<a class="zurueck" href="./">Alle Bausteine</a>
+<div class="quelle">Eiszeitkarte: swisstopo (LGM) · Satellitenbild: Mapbox</div>
+
+<script src="token.js"></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.js"></script>
+<script>
+  mapboxgl.accessToken = window.MAPBOX_TOKEN;
+  const start = { center: [8.55, 47.30], zoom: 9 };
+  const stil = 'mapbox://styles/mapbox/standard-satellite';
+  const lgm = 'https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.geologie-eiszeit-lgm-raster'
+            + '&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=image/png&TRANSPARENT=true';
+
+  function karte(id) {
+    const m = new mapboxgl.Map({ container: id, style: stil, ...start, projection: 'mercator', language: 'de',
+      config: { basemap: { showRoadLabels: false, showPointOfInterestLabels: false, showTransitLabels: false } } });
+    return m;
+  }
+  const links = karte('links');
+  const rechts = karte('rechts');
+
+  links.on('load', () => {
+    links.addSource('lgm', { type: 'raster', tiles: [lgm], tileSize: 256 });
+    links.addLayer({ id: 'lgm', type: 'raster', source: 'lgm', paint: { 'raster-opacity': 0.8 } });
+  });
+
+  new mapboxgl.Compare(links, rechts, '#vergleich', {});
+
+  document.querySelectorAll('[data-ort]').forEach(b => b.onclick = () => {
+    const [lon, lat, z] = b.dataset.ort.split(',').map(Number);
+    rechts.flyTo({ center: [lon, lat], zoom: z, duration: 2500 });
+  });
+</script>
+</body>
+</html>

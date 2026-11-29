@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bausteine Werkstatt</title>
+<link href="stil.css" rel="stylesheet">
+<style>
+  body { background: #f4f2ed; overflow: auto; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 60px; }
+  h1 { color: var(--akzent); margin: 0 0 6px; }
+  .unter { color: var(--leise); margin: 0 0 24px; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  a.karte { display: block; background: #fff; border-radius: 10px; padding: 16px; text-decoration: none; color: var(--ink);
+            border: 1px solid #e3e0d8; transition: transform .15s, box-shadow .15s; }
+  a.karte:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  a.karte h2 { margin: 0 0 4px; font-size: 18px; color: var(--akzent); }
+  a.karte p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+  a.karte small { color: var(--leise); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bausteine für Präsentationen</h1>
+  <p class="unter">Testseiten mit Bibliotheken von GitHub, je mit einem Geografie-Beispiel. Werkstatt, nicht für Schüler:innen verlinkt.</p>
+  <div class="raster">
+    <a class="karte" href="vergleich.html"><h2>Kartenvergleich</h2><p>Zürich in der letzten Eiszeit und heute, zwei Karten mit Schieber, die sich gemeinsam bewegen.</p><small>mapbox-gl-compare · swisstopo</small></a>
+    <a class="karte" href="boegen.html"><h2>Rohstoffwege</h2><p>Woher kommt mein Handy? Bögen von Abbauorten über die Montage in China in die Schweiz, Schritt für Schritt.</p><small>deck.gl</small></a>
+    <a class="karte" href="migration.html"><h2>Fluchtbewegungen</h2><p>Flüchtlinge nach Herkunft und Aufnahmeland 2024, Pfeildicke nach Anzahl, mit Filter nach Land.</p><small>flowmap.gl · UNHCR</small></a>
+    <a class="karte" href="globus.html"><h2>Erdbeben-Globus</h2><p>Erdbeben der letzten 30 Tage live auf dem Globus, mit den Plattengrenzen aus dem Skript.</p><small>globe.gl · USGS</small></a>
+    <a class="karte" href="satellit.html"><h2>Satelliten-Zeitreihe</h2><p>Der Aralsee und Lake Powell von 2000 bis 2025, ein Bild pro Jahr zum Abspielen.</p><small>NASA GIBS / Worldview</small></a>
+    <a class="karte" href="markieren.html"><h2>Handmarkierungen</h2><p>Begriffe werden Schritt für Schritt eingekreist, unterstrichen und markiert.</p><small>rough-notation</small></a>
+    <a class="karte" href="diagramm.html"><h2>Diagramm, das wächst</h2><p>CO₂ pro Kopf: Mit jedem Klick kommt ein Land dazu, Werte beim Darüberfahren.</p><small>Observable Plot · Our World in Data</small></a>
+  </div>
+</main>
+</body>
+</html>

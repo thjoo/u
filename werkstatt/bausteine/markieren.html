@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Handmarkierungen</title>
+<link href="stil.css" rel="stylesheet">
+<style>
+  body { background: #fbfaf7; overflow: auto; }
+  main { max-width: 900px; margin: 0 auto; padding: 90px 24px 120px; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.6; }
+  h2 { color: var(--akzent); font-size: 1.5em; margin: 0 0 .6em; }
+  .zahl { font-weight: 700; }
+  .steuer { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+  .steuer button { font: inherit; font-size: 15px; padding: 8px 14px; border-radius: 6px; border: 1px solid #c7ced8; background: #fff; cursor: pointer; }
+  .steuer button.haupt { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+</style>
+</head>
+<body>
+<a class="zurueck" href="./">Alle Bausteine</a>
+<main>
+  <h2 id="t">Warum schmelzen die Gletscher?</h2>
+  <p>Gletscher wachsen, wenn im Winter mehr <span id="a1">Schnee</span> fällt, als im Sommer <span id="a2">wegschmilzt</span>.
+     Seit Ende des 19. Jahrhunderts ist es in der Schweiz rund <span id="a3" class="zahl">2,9 °C</span> wärmer geworden, doppelt so viel wie im weltweiten Mittel.
+     Die Gletscher haben seither <span id="a4">mehr als die Hälfte ihres Volumens</span> verloren.</p>
+  <p>Dazu kommt ein <span id="a5">Rückkopplungseffekt</span>: Wo das Eis verschwindet, wird die Oberfläche dunkler,
+     nimmt mehr Sonnenstrahlung auf und erwärmt sich noch stärker.</p>
+</main>
+<div class="steuer">
+  <button id="zurueck">‹ Zurück</button>
+  <button id="weiter" class="haupt">Weiter › (Leertaste)</button>
+</div>
+<div class="quelle" style="color:#333;background:rgba(255,255,255,.8)">Darstellung: rough-notation · Zahlen: MeteoSchweiz, GLAMOS (zum Prüfen vor dem Einsatz)</div>
+
+<script src="https://unpkg.com/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
+<script>
+  const { annotate } = RoughNotation;
+  const SCHRITTE = [
+    annotate(document.getElementById('t'), { type: 'underline', color: '#1d4e6e', strokeWidth: 3, padding: 2 }),
+    annotate(document.getElementById('a1'), { type: 'circle', color: '#2f80ed', padding: 6 }),
+    annotate(document.getElementById('a2'), { type: 'circle', color: '#e2574c', padding: 6 }),
+    annotate(document.getElementById('a3'), { type: 'highlight', color: '#ffe066', multiline: true }),
+    annotate(document.getElementById('a4'), { type: 'underline', color: '#e2574c', strokeWidth: 3, multiline: true }),
+    annotate(document.getElementById('a5'), { type: 'box', color: '#7b3fe4', padding: 4, strokeWidth: 2 }),
+  ];
+  let n = 0;
+  function weiter() { if (n < SCHRITTE.length) SCHRITTE[n++].show(); }
+  function zurueck() { if (n > 0) SCHRITTE[--n].hide(); }
+  document.getElementById('weiter').onclick = weiter;
+  document.getElementById('zurueck').onclick = zurueck;
+  document.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); weiter(); }
+    if (e.key === 'ArrowLeft') zurueck();
+  });
+</script>
+</body>
+</html>

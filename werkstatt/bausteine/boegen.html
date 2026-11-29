@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rohstoffwege Handy</title>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" rel="stylesheet">
+<link href="stil.css" rel="stylesheet">
+</head>
+<body>
+<div id="karte"></div>
+<div class="titel">
+  <h1>Woher kommt mein Handy?</h1>
+  <p>Typische Abbauorte einiger Rohstoffe, Montage in China, Verkauf in der Schweiz. Vereinfacht, ohne Mengen. Bögen antippen.</p>
+  <div class="knoepfe">
+    <button id="schritt">Weiter ›</button>
+    <button id="alle">Alle zeigen</button>
+  </div>
+  <div class="legende" id="legende"></div>
+</div>
+<div class="tipp" id="tipp"></div>
+<a class="zurueck" href="./">Alle Bausteine</a>
+<div class="quelle">Darstellung: deck.gl ArcLayer auf Mapbox · Orte als Beispiele, vereinfacht</div>
+
+<script src="token.js"></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
+<script type="module">
+  import { MapboxOverlay } from 'https://esm.sh/@deck.gl/mapbox@9.4.1?deps=@deck.gl/core@9.4.1,@deck.gl/layers@9.4.1,@deck.gl/extensions@9.4.1,@luma.gl/core@9.4.2,@luma.gl/engine@9.4.2,@luma.gl/shadertools@9.4.2,@luma.gl/webgl@9.4.2,@luma.gl/gpgpu@9.4.2';
+  import { ArcLayer, ScatterplotLayer, TextLayer } from 'https://esm.sh/@deck.gl/layers@9.4.1?deps=@deck.gl/core@9.4.1,@deck.gl/layers@9.4.1,@deck.gl/extensions@9.4.1,@luma.gl/core@9.4.2,@luma.gl/engine@9.4.2,@luma.gl/shadertools@9.4.2,@luma.gl/webgl@9.4.2,@luma.gl/gpgpu@9.4.2';
+
+  const MONTAGE = { name: 'Montage, z.B. Zhengzhou (China)', pos: [113.65, 34.75] };
+  const VERKAUF = { name: 'Verkauf in Zürich', pos: [8.54, 47.37] };
+  const STOFFE = [
+    { stoff: 'Kobalt (Akku)', ort: 'Kolwezi, DR Kongo', pos: [25.47, -10.71], farbe: [70, 130, 255] },
+    { stoff: 'Coltan / Tantal (Kondensatoren)', ort: 'Rubaya, DR Kongo', pos: [29.0, -1.55], farbe: [160, 110, 255] },
+    { stoff: 'Lithium (Akku)', ort: 'Salar de Atacama, Chile', pos: [-68.2, -23.5], farbe: [80, 220, 200] },
+    { stoff: 'Lithium (Akku)', ort: 'Greenbushes, Australien', pos: [116.06, -33.86], farbe: [80, 220, 200] },
+    { stoff: 'Kupfer (Leitungen)', ort: 'Escondida, Chile', pos: [-69.07, -24.27], farbe: [240, 140, 60] },
+    { stoff: 'Zinn (Lötstellen)', ort: 'Bangka, Indonesien', pos: [106.1, -2.1], farbe: [200, 200, 210] },
+    { stoff: 'Seltene Erden (Lautsprecher, Vibration)', ort: 'Bayan Obo, China', pos: [109.97, 41.77], farbe: [255, 90, 120] },
+  ];
+  const BOEGEN = [
+    ...STOFFE.map(s => ({ ...s, von: s.pos, nach: MONTAGE.pos, text: `${s.stoff}: ${s.ort} → Montage` })),
+    { stoff: 'fertiges Handy', ort: MONTAGE.name, von: MONTAGE.pos, nach: VERKAUF.pos, farbe: [255, 220, 80], text: 'fertiges Handy: China → Schweiz' },
+  ];
+
+  document.getElementById('legende').innerHTML = [...new Map(BOEGEN.map(b => [b.stoff, b.farbe])).entries()]
+    .map(([s, f]) => `<div><span style="background:rgb(${f})"></span>${s}</div>`).join('');
+
+  mapboxgl.accessToken = window.MAPBOX_TOKEN;
+  const map = new mapboxgl.Map({ container: 'karte', style: 'mapbox://styles/mapbox/dark-v11', center: [50, 5], zoom: 1.4, pitch: 40, projection: 'mercator', language: 'de' });
+  const overlay = new MapboxOverlay({ interleaved: false, layers: [] });
+  map.addControl(overlay);
+
+  let n = 0;
+  function zeichne() {
+    const sichtbar = BOEGEN.slice(0, n);
+    const punkte = [...sichtbar.map(b => ({ pos: b.von, name: b.ort, farbe: b.farbe })),
+                    ...(n ? [{ pos: MONTAGE.pos, name: MONTAGE.name, farbe: [255, 220, 80] }] : []),
+                    ...(n === BOEGEN.length ? [{ pos: VERKAUF.pos, name: VERKAUF.name, farbe: [255, 255, 255] }] : [])];
+    overlay.setProps({ layers: [
+      new ArcLayer({ id: 'boegen', data: sichtbar, getSourcePosition: d => d.von, getTargetPosition: d => d.nach,
+        getSourceColor: d => d.farbe, getTargetColor: d => [...d.farbe.slice(0, 3), 120], getWidth: 3, getHeight: 0.5,
+        widthMinPixels: 2, pickable: true }),
+      new ScatterplotLayer({ id: 'orte', data: punkte, getPosition: d => d.pos, getFillColor: d => d.farbe,
+        getRadius: 6, radiusUnits: 'pixels', stroked: true, getLineColor: [0, 0, 0], lineWidthMinPixels: 1 }),
+      new TextLayer({ id: 'namen', data: punkte, getPosition: d => d.pos, getText: d => d.name, getSize: 13,
+        getColor: [255, 255, 255], getPixelOffset: [0, -14], fontFamily: 'system-ui, sans-serif',
+        characterSet: 'auto', outlineWidth: 3, outlineColor: [0, 0, 0], fontSettings: { sdf: true } }),
+    ] });
+    document.getElementById('schritt').textContent = n < BOEGEN.length ? `Weiter › (${n}/${BOEGEN.length})` : 'Von vorne';
+  }
+
+  const tipp = document.getElementById('tipp');
+  overlay.setProps({ getTooltip: null, onHover: info => {
+    if (info.layer?.id === 'boegen' && info.object) {
+      tipp.style.display = 'block'; tipp.style.left = info.x + 12 + 'px'; tipp.style.top = info.y + 12 + 'px';
+      tipp.textContent = info.object.text;
+    } else tipp.style.display = 'none';
+  } });
+
+  document.getElementById('schritt').onclick = () => { n = n < BOEGEN.length ? n + 1 : 0; zeichne(); };
+  document.getElementById('alle').onclick = () => { n = BOEGEN.length; zeichne(); };
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') { n = Math.min(n + 1, BOEGEN.length); zeichne(); } });
+  map.on('load', zeichne);
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sprecheransicht Test</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+  .reveal h2 { color: #1d4e6e; }
+  .klein { font-size: 0.6em; color: #666; }
+  #praes { position: fixed; left: 12px; bottom: 12px; z-index: 30; font: 15px system-ui; padding: 8px 14px;
+           border: 1px solid #1d4e6e; border-radius: 6px; background: #1d4e6e; color: #fff; cursor: pointer; }
+  #hinweis { position: fixed; left: 12px; bottom: 60px; z-index: 30; max-width: 420px; font: 14px/1.4 system-ui;
+             padding: 10px 14px; border-radius: 6px; background: #fff8e1; border: 1px solid #e0c060; display: none; }
+  html.beamer #praes, html.beamer #hinweis { display: none !important; }
+</style>
+</head>
+<body>
+<button id="praes" onclick="praesentieren()">▶ Präsentieren</button>
+<div id="hinweis"></div>
+
+<div class="reveal"><div class="slides">
+
+  <section>
+    <h2>Gletscher im Wandel</h2>
+    <p>Testdeck für Beamer und Sprecheransicht</p>
+    <p class="klein">Beamer anschliessen, dann unten links auf «Präsentieren» klicken</p>
+    <aside class="notes">
+      Begrüssung. Kurz sagen, worum es heute geht: Wie verändern sich die Schweizer Gletscher und warum?
+      Zeitbudget: 2 Minuten.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Einstieg</h2>
+    <p>Wer war schon einmal auf einem Gletscher?</p>
+    <aside class="notes">
+      Handzeichen abfragen. Zwei, drei Schüler:innen erzählen lassen, wo sie waren.
+      Überleitung: Viele dieser Orte sehen heute anders aus als vor 20 Jahren.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Rhonegletscher</h2>
+    <ul>
+      <li>1856: Gletscherzunge reicht bis Gletsch</li>
+      <li>heute: rund 1,5 km weiter oben</li>
+    </ul>
+    <aside class="notes">
+      Historisches Foto zeigen (später einsetzen). Frage: Was fällt euch im Vergleich auf?
+      Nicht zu früh auflösen, erst Beobachtungen sammeln.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Auftrag</h2>
+    <p>Partnerarbeit, 10 Minuten</p>
+    <p>Nennt zwei Ursachen und eine Folge des Gletscherschwunds.</p>
+    <aside class="notes">
+      Timer stellen. Herumgehen, bei Gruppen nachfragen, die nur «Klimawandel» schreiben: Was genau passiert?
+      Danach drei Gruppen vortragen lassen.
+    </aside>
+  </section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({ hash: true, plugins: [ RevealNotes ] });
+
+  function hinweis(text) {
+    const h = document.getElementById('hinweis');
+    h.textContent = text; h.style.display = 'block';
+    clearTimeout(h._t); h._t = setTimeout(() => h.style.display = 'none', 12000);
+  }
+
+  // Sprecheransicht öffnen, auf Wunsch an eine bestimmte Stelle (Laptop-Bildschirm)
+  function sprecherOeffnen(bildschirm) {
+    const notes = Reveal.getPlugin('notes');
+    if (!bildschirm) { notes.open(); return; }
+    const original = window.open;
+    window.open = (url, name) => original.call(window, url, name,
+      `left=${bildschirm.availLeft},top=${bildschirm.availTop},width=${bildschirm.availWidth},height=${bildschirm.availHeight}`);
+    try { notes.open(); } finally { window.open = original; }
+  }
+
+  // Wie PowerPoint: Folien im Vollbild auf den Beamer, Sprecheransicht auf den Laptop
+  async function praesentieren() {
+    if (!('getScreenDetails' in window)) {
+      sprecherOeffnen();
+      hinweis('Dieser Browser kann den Beamer nicht selbst ansteuern (geht nur in Chrome oder Edge). '
+            + 'Ziehe dieses Fenster auf den Beamer und drück dort F für Vollbild.');
+      return;
+    }
+    let details;
+    try { details = await window.getScreenDetails(); }
+    catch (e) {
+      sprecherOeffnen();
+      hinweis('Ohne die Erlaubnis «Fenster verwalten» geht es nur von Hand: Fenster auf den Beamer ziehen, F drücken. '
+            + 'Erlauben kannst du es über das Schloss links in der Adressleiste.');
+      return;
+    }
+    const bs = details.screens;
+    if (bs.length < 2) {
+      sprecherOeffnen();
+      hinweis('Kein zweiter Bildschirm gefunden. Ist der Beamer angeschlossen und auf «erweitern» statt «spiegeln» gestellt?');
+      return;
+    }
+    const laptop = bs.find(s => s.isInternal) || details.currentScreen;
+    const beamer = bs.find(s => s !== laptop);
+    try {
+      await document.documentElement.requestFullscreen({ screen: beamer });
+    } catch (e) {
+      hinweis('Bitte nochmals auf «Präsentieren» klicken (beim ersten Mal braucht es die Erlaubnis).');
+      return;
+    }
+    sprecherOeffnen(laptop);
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    document.documentElement.classList.toggle('beamer', !!document.fullscreenElement);
+  });
+</script>
+</body>
+</html>

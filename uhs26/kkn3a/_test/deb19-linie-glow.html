@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Die Erde in Bewegung 19 – Wenn Fels zu Sand wird</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Open+Sans:wght@400;600;700&family=Inconsolata:wght@400&display=swap" rel="stylesheet">
+<script src='https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js'></script><link href='https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css' rel='stylesheet'><style>
+:root{--paper:#FAF7F2;--ink:#2B2727;--peach:#FFC1AD;--lila:#B4AFD5;--bar:44px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#6E6864;overflow:hidden;font-family:'Open Sans',sans-serif}
+#buehne{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.folie{display:none;position:relative;overflow:hidden;width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));container-type:size;background:#fff;color:var(--ink)}
+.folie.an{display:block}
+.lila{background:var(--lila)}.peach{background:var(--peach)}
+/* 12.11.2026, Variante C: Leitfrage und Zum Mitnehmen auf Dunkelblau (zuerst #000099), Text Lila-Weiss #D9D6EE in 600 (Kontrast 10.1, reines Weiss war zu grell) */
+.folie.dunkel{background:#171782;color:#D9D6EE}.folie.dunkel .satz{font-weight:600}
+/* 12.11.2026: Blau etwas entsättigt (#000099 mit 70 % Sättigung) und linksbündig, Textkante wie bei Aufträgen ohne Screenshot (12 %) */
+.folie.dunkel .mitte{justify-content:flex-start;text-align:left}
+#werkzeug.dunkel [data-f=schwarz] span{background:#fff!important}#werkzeug.dunkel [data-f=blau] span{background:#9DB4E0!important}
+.leiste{position:absolute;left:0;right:0;bottom:0;height:var(--bar);background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Inconsolata',monospace;font-size:15px;letter-spacing:.18em;text-transform:uppercase;z-index:5}
+.leiste span:last-child{position:absolute;right:20px;font-size:12px;letter-spacing:.08em;opacity:.6}
+.erz .mitte{justify-content:flex-start;text-align:left}.erz .satz{font-weight:400;font-size:4.4cqh;line-height:1.5;max-width:30em;color:#2B2727}
+.mitte{position:absolute;inset:0 0 var(--bar) 0;display:flex;align-items:center;justify-content:center;padding:0 12cqw;text-align:center}
+.titel{font-family:'Montserrat',sans-serif;font-weight:800;font-size:9cqh;line-height:1.1}
+.satz{font-family:'Open Sans',sans-serif;font-weight:700;font-size:5.2cqh;line-height:1.35;max-width:22em}
+.seite{position:absolute;left:5%;width:55%;top:9%;bottom:var(--bar);overflow:hidden;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.14);border:1px solid #e6e3df;border-bottom:0}
+.seite img{width:100%;display:block}
+.gestrichen .seite img{filter:grayscale(1);opacity:.32}.gestrichen .seite{bottom:auto}.gestrichen .seite::after{content:'';position:absolute;left:-3%;right:-3%;top:50%;border-top:1.1cqh solid #C0392B;transform:rotate(-12deg)}.gestrichen .rechts h2{color:#C0392B}
+.sanft .folie.an .seite{animation:einblenden 1.4s cubic-bezier(.22,1,.36,1) both,schweben2 7s ease-in-out 1.4s infinite alternate}
+@keyframes einblenden{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0))}to{opacity:1;transform:none}}
+@keyframes schweben2{from{transform:none}to{transform:translate(var(--sx,0),var(--sy,0))}}
+.hoch .folie.an .seite{animation:rein 1.8s cubic-bezier(.12,.9,.18,1) both,schweben 9s ease-in-out 1.8s infinite alternate}
+@keyframes rein{from{transform:translateY(55cqh)}to{transform:none}}
+@keyframes schweben{from{transform:none}to{transform:translateY(-4px)}}
+.rechts{position:absolute;left:65%;right:5%;top:0;bottom:var(--bar);display:flex;flex-direction:column;justify-content:center}
+h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:4cqh}
+.dauer{font-family:'Inconsolata',monospace;font-size:2.1cqh;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:1.6cqh 0 4cqh}
+.rechts.nurtext h2{font-size:6cqh}.rechts.nurtext .dauer{font-size:2.6cqh}.rechts.nurtext p{font-size:4cqh}
+.rechts p{font-size:2.25cqh;line-height:1.5}
+.aplinks{position:absolute;left:7%;right:34%;top:9%;bottom:12%}.aplinks .dauer{margin:1.2cqh 0 2.6cqh}
+.aplinks .apunter{font-size:2.5cqh;line-height:1.5;margin:0 0 2.4cqh}
+.ap{display:flex;gap:2.4cqh;font-size:2.5cqh;line-height:1.45;margin:0 0 2.2cqh}.ap .apmin{flex:0 0 7.5em;font-family:'Inconsolata',monospace;font-size:2.1cqh;letter-spacing:.08em;text-transform:uppercase;opacity:.6;padding-top:.35cqh}
+.apqr{position:absolute;right:7%;top:24%;width:22%;text-align:center;color:inherit;text-decoration:none}.apqr img{width:100%;image-rendering:pixelated}.apqr span{display:block;font-size:1.8cqh;line-height:1.45;opacity:.7;margin-top:1.4cqh}
+.ks{position:absolute;top:3.5%;bottom:calc(var(--bar) + 3.5%);left:50%;transform:translateX(-50%);aspect-ratio:1600/1132;max-width:94%}
+.ks img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* 12.11.2026: Folientyp animation, inline-SVG mit CSS-Animation (startet bei jedem Aufruf der Folie neu) */
+/* 12.11.2026: Filme im Vollbild, ohne Fussleiste, schwarz hinterlegt, Bild füllt die Folie */
+.folie.filmfolie{background:#000}.voll{position:absolute;inset:0}.voll video{width:100%;height:100%;object-fit:cover;display:block}
+.anim{position:absolute;inset:0 0 var(--bar) 0}.anim svg{width:100%;height:100%;display:block}
+.ks-blatt{position:absolute;inset:0;transform:translateX(120%);background:rgba(255,255,255,.3);outline:1px solid rgba(43,39,39,.3);box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.folie.an .ks-blatt{animation:reinsliden 3.2s cubic-bezier(.25,.8,.3,1) .8s forwards,ablegen .6s ease 4s forwards}
+@keyframes reinsliden{from{transform:translateX(120%)}to{transform:translateX(0)}}
+@keyframes ablegen{to{background:rgba(255,255,255,0);outline-color:transparent;box-shadow:none}}
+.seite.medien{bottom:auto;aspect-ratio:16/9;top:50%;translate:0 -60%;border-bottom:1px solid #e6e3df;background:#000}
+.seite.medien video,.seite.medien img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.seite.medien.weiss{background:#fff;border:0}.seite.medien.weiss img{object-fit:contain}
+.vorschau img{opacity:0;animation:vorschau var(--dauer) linear infinite}
+.vorschau img:only-child{opacity:1;animation:none}
+@keyframes vorschau{0%{opacity:0;transform:scale(1)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1.06)}100%{opacity:0}}
+.link{display:inline-block;align-self:flex-start;font-family:'Inconsolata',monospace;font-size:3cqh;letter-spacing:.06em;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink);margin:1.6cqh 0 4cqh}
+.link:hover{opacity:.6}
+.vtitel{font-weight:600}
+.rechts p.klein{font-size:2.6cqh;opacity:.6;margin-top:.8cqh}
+/* Video (12.11.2026): optionaler Beobachtungsauftrag als Text, Titel und Quelle in einer Zeile kleiner als der Auftragstext, Link klein */
+.rechts p.vangabe{font-size:1.8cqh;line-height:1.45;opacity:.7;margin-top:2.4cqh}
+.link.vlink{font-size:1.8cqh;border-bottom-width:1px;margin:1.2cqh 0 0}
+html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.folie.beschrieben .seite{animation-play-state:running,paused}
+#tafel,#tafel2{position:fixed;left:0;top:0;width:100%;height:100%;z-index:20;pointer-events:none}#tafel2{z-index:21}
+#werkzeug{position:fixed;top:10px;right:10px;z-index:30;display:flex;gap:2px;align-items:center;padding:5px 7px;border-radius:16px;background:rgba(32,29,29,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);opacity:.42;transition:opacity .25s}
+#werkzeug:hover,#werkzeug.aktiv,#werkzeug.nah,#werkzeug.offen{opacity:1}
+#werkzeug button{appearance:none;border:0;cursor:pointer;width:34px;height:34px;border-radius:10px;background:transparent;color:#FAF7F2;font:600 17px/34px 'Open Sans',sans-serif;display:flex;align-items:center;justify-content:center}
+#werkzeug button.an{background:rgba(250,247,242,.18)}
+#werkzeug svg{stroke-width:1.6}
+#werkzeug button:hover{background:rgba(250,247,242,.08)}#werkzeug button.an:hover{background:rgba(250,247,242,.18)}
+#werkzeug .farbe span{width:18px;height:18px;border-radius:50%;display:block;border:2px solid rgba(250,247,242,.6)}
+#werkzeug .farbe.an span{border-color:#FAF7F2;box-shadow:0 0 0 2px rgba(250,247,242,.35)}
+#werkzeug .wz .punkt{width:15px;height:15px;border-radius:50%;display:block;border:2px solid rgba(250,247,242,.75);box-sizing:border-box}
+#werkzeug .wz .balken{width:9px;height:20px;border-radius:2px;display:block;transform:rotate(30deg)}
+#werkzeug .wz .laser{width:10px;height:10px;border-radius:50%;background:#ff3030;box-shadow:0 0 7px 2px rgba(255,48,48,.75);display:block}
+#stiftwahl{position:fixed;z-index:31;display:none;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(32,29,29,.82);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
+#stiftwahl .menu{flex-direction:column;align-items:stretch;gap:0}
+#stiftwahl .menu button{width:auto;height:auto;border-radius:9px;padding:9px 14px;font:600 14px/1.2 'Open Sans',sans-serif;letter-spacing:.01em;color:#FAF7F2;justify-content:flex-start;white-space:nowrap}
+#stiftwahl .menu button:hover{background:rgba(255,255,255,.08)}
+#stiftwahl .menu button[data-m=alle]{color:#FF8F86}
+#palette{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;height:54px;padding:0 8px;border-radius:18px;background:rgba(32,29,29,.80);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 0 0 .5px rgba(255,255,255,.1);transition:transform .35s cubic-bezier(.2,.9,.3,1);touch-action:none;color:#FAF7F2}
+#palette.zu{transform:translate(-50%,46px)}
+#palette button{appearance:none;border:0;background:transparent;cursor:pointer;padding:0;color:inherit;-webkit-tap-highlight-color:transparent}
+#palette .griff{position:absolute;top:-16px;left:50%;width:48px;height:16px;margin-left:-24px}
+#palette .griff:after{content:'';position:absolute;left:12px;right:12px;top:8px;height:3px;border-radius:2px;background:rgba(250,247,242,.75);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#palette .links{display:flex;gap:0}
+#palette .links button,#palette .mehr{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;opacity:.78;transition:opacity .15s,background .15s}
+#palette .links button:hover,#palette .mehr:hover{opacity:1;background:rgba(255,255,255,.07)}
+#palette .links svg,#palette .mehr svg{width:18px;height:18px;stroke-width:1.5}
+#palette .trenn{width:1px;height:24px;background:rgba(250,247,242,.14);margin:0 4px}
+#palette .stifte{display:flex;gap:2px;height:54px;align-items:flex-end;overflow:visible;clip-path:inset(-30px -10px 0 -10px);padding:0 2px}
+#palette .wz{width:28px;height:52px;transform:translateY(17px);transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s;display:block;opacity:.62}
+#palette .wz:hover{opacity:.85}
+#palette .wz.an{transform:translateY(4px);opacity:1}
+#palette .wz svg{display:block;margin:0 auto}
+#farbraster{display:flex;gap:2px;align-items:center}
+#farbraster button{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#farbraster span{width:14px;height:14px;border-radius:50%;display:block;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25);transition:transform .18s}
+#farbraster button:hover span{transform:scale(1.12)}
+#farbraster [title=schwarz] span{box-shadow:inset 0 0 0 1px rgba(250,247,242,.5)}
+/* Hell auf hellen Folien, dunkel auf dunklen */
+#palette.hell{background:rgba(255,254,251,.97);color:#2B2727;box-shadow:0 10px 30px rgba(43,39,39,.16),inset 0 0 0 .5px rgba(43,39,39,.16)}
+#palette.hell .trenn{background:rgba(43,39,39,.14)}
+#palette.hell .links button:hover,#palette.hell .mehr:hover{background:rgba(43,39,39,.06)}
+#palette.hell .wz{opacity:.55}#palette.hell .wz.an{opacity:1}
+#palette.hell .griff:after{background:rgba(250,247,242,.95);box-shadow:0 0 0 .5px rgba(43,39,39,.25),0 1px 3px rgba(0,0,0,.2)}
+#palette.hell #farbraster span{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+#palette.hell #farbraster [title=schwarz] span{box-shadow:none}
+#palette.hell #farbraster button.an{box-shadow:inset 0 0 0 1.5px #2B2727}
+#stiftwahl.hell{background:rgba(255,254,251,.98);box-shadow:0 10px 30px rgba(43,39,39,.18),inset 0 0 0 .5px rgba(43,39,39,.16)}
+#stiftwahl.hell button.an{background:rgba(43,39,39,.08)}
+#stiftwahl.hell .menu button{color:#2B2727}#stiftwahl.hell .menu button:hover{background:rgba(43,39,39,.06)}
+#stiftwahl.hell .menu button[data-m=alle]{color:#C0392B}
+#farbraster button.an{box-shadow:inset 0 0 0 1.5px rgba(250,247,242,.9)}
+#farbraster button.an span{transform:scale(.78)}
+#stiftwahl.offen{display:flex}
+#stiftwahl div{display:flex;gap:4px;justify-content:center}
+#stiftwahl button{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#stiftwahl button.an{background:rgba(255,255,255,.12)}
+#stiftwahl i{display:block}
+#stiftwahl span{width:24px;height:24px;border-radius:50%;display:block;border:2px solid rgba(250,247,242,.6);box-sizing:border-box}
+#werkzeug .trenn{width:1px;height:20px;background:rgba(250,247,242,.16);margin:0 3px}
+/* 13.11.2026: Folientyp karte (Mapbox GL JS) */
+.folie.kartefolie{background:#0b1020}
+.kartenplatz{position:absolute;inset:0 0 var(--bar) 0}.kartenplatz .karte{position:absolute;inset:0}
+.kartenplatz:not(:has(.karte)){display:flex;align-items:center;justify-content:center;color:#D9D6EE;font-size:3cqh}
+#kartevorrat{position:fixed;left:-300vw;top:0;width:min(100vw,calc(100vh*16/9));height:calc(min(100vh,calc(100vw*9/16)) - var(--bar))}
+#kartevorrat .karte{position:absolute;inset:0}
+.kartetext{position:absolute;left:4cqw;bottom:calc(var(--bar) + 5cqh);max-width:40cqw;padding:2.2cqh 2.6cqh;background:rgba(250,247,242,.94);color:var(--ink);font-weight:600;font-size:3cqh;line-height:1.4;opacity:0;transform:translateY(1.5cqh);transition:opacity .6s ease,transform .6s ease;z-index:4;pointer-events:none}
+.kartetext.sicht{opacity:1;transform:none;transition-delay:.4s}
+/* 29.11.2026: Steckbrief pro Station */
+.kartetext.steck{max-width:38cqw;font-weight:400;font-size:2.1cqh;line-height:1.38}.kartetext.steck .st{font-family:'Montserrat',sans-serif;font-weight:700;font-size:2.8cqh;margin-bottom:1.1cqh}.kartetext.steck .sz{display:grid;grid-template-columns:11cqw 1fr;gap:1.2cqw;margin:0 0 .7cqh}.kartetext.steck .sk{font-family:'Inconsolata',monospace;font-weight:600}.kartetext.steck .sq{font-size:1.5cqh;opacity:.7;margin-top:.9cqh}.kartetext.steck{pointer-events:auto;cursor:pointer}.flabel{background:rgba(250,247,242,.95);border-left:.7cqh solid;padding:.6cqh 1.2cqh .6cqh .7cqh;font-family:'Open Sans',sans-serif;font-weight:600;font-size:2.2cqh;color:var(--ink);display:flex;align-items:center;gap:.8cqh;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;animation:flein .7s ease}.flabel b{font-family:'Inconsolata',monospace;color:var(--ink);padding:0 .7cqh;border-radius:.4cqh}@keyframes flein{from{opacity:0}to{opacity:1}}.kartetext.steck .st::after{content:' BE';font-size:2cqh;opacity:.6}.kartetext.steck.zu .st::after{content:' B8'}.kartetext.steck.zu .st{margin:0}.kartetext.steck.zu .sz,.kartetext.steck.zu .sq{display:none}
+/* 15.11.2026: Querschnitt unten, Profillinie auf der Karte */
+.kartefolie.mitprofil .kartetext{bottom:calc(var(--bar) + 29cqh)}
+.profil{position:absolute;left:4cqw;right:4cqw;bottom:calc(var(--bar) + 3cqh);height:24cqh;background:rgba(250,247,242,.93);color:var(--ink);opacity:0;transform:translateY(2cqh);transition:opacity .6s ease,transform .6s ease;z-index:4;pointer-events:none;font-family:'Inconsolata',monospace}
+.profil.sicht{opacity:1;transform:none;transition-delay:.5s}
+.profil svg{position:absolute;inset:3.2cqh 2cqw 3.4cqh 2cqw;width:calc(100% - 4cqw);height:calc(100% - 6.6cqh);overflow:visible}
+.profil .pk{position:absolute;top:.8cqh;font-size:1.9cqh;letter-spacing:.06em;text-transform:uppercase}
+.profil .pk.l{left:2cqw}.profil .pk.r{right:2cqw}
+.profil .pf{position:absolute;bottom:.7cqh;left:2cqw;right:2cqw;display:flex;justify-content:space-between;font-size:1.7cqh;opacity:.7}
+.kartenauftrag{position:absolute;left:2cqw;top:2.5cqh;width:34cqw;border:2px solid var(--ink);background:rgba(255,255,255,.9);color:var(--ink);z-index:4;cursor:pointer}
+.kartenauftrag .bt{background:var(--ink);color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:2.3cqh;padding:.8cqh 1.6cqh}
+.kartenauftrag .bb{padding:1.3cqh 1.6cqh .6cqh;font-family:'Open Sans',sans-serif;font-size:2.05cqh;line-height:1.38}
+.kartenauftrag .bb>p{margin:0 0 .8cqh}
+.kartenauftrag .li{display:flex;gap:.9cqh;margin:0 0 .8cqh}
+.kartenauftrag .li>.m{flex:0 0 auto;font-weight:600}
+.kartenauftrag.zu .bb{display:none}
+.vergleichknopf{position:absolute;right:2cqw;bottom:calc(var(--bar) + 7cqh + 17cqh);display:none;appearance:none;border:2px solid var(--ink);background:rgba(250,247,242,.9);color:var(--ink);font:600 2.1cqh/1 'Inconsolata',monospace;letter-spacing:.06em;padding:1.1cqh 1.6cqh;cursor:pointer;z-index:6}
+.vergleichknopf.sicht{display:block}
+.vergleichknopf.an{background:var(--ink);color:#FAF7F2}
+.kartequelle{position:absolute;right:1cqw;top:1cqh;font-size:1.5cqh;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:4}
+.kartenplatz .mapboxgl-ctrl-logo{opacity:.6}
+.kartelegende{position:absolute;right:2cqw;bottom:calc(var(--bar) + 7cqh);width:24cqw;padding:1.4cqh 1.6cqh 1.2cqh;background:rgba(250,247,242,.72);font-family:'Inconsolata',monospace;color:var(--ink);z-index:4;pointer-events:none}
+.kartelegende .lt{font-family:'Inconsolata',monospace;font-weight:600;font-size:1.9cqh;line-height:1.3;margin-bottom:1cqh}
+.kartelegende .lb{height:1.6cqh}
+.kartelegende .lq{font-size:1.3cqh;opacity:.7;margin-top:.8cqh}
+.kartelegende .lz{display:flex;justify-content:space-between;font-family:'Inconsolata',monospace;font-size:1.6cqh;margin-top:.5cqh}
+/* 25.11.2026: Folientyp foto, Pressebild mit weissem Rand und kleiner Bildunterschrift */
+.fotobox{position:absolute;top:5.5cqh;left:6cqw;right:6cqw;bottom:calc(var(--bar) + 3.5cqh);display:flex;align-items:center;justify-content:center}
+.fotobox figure{display:table;margin:0}
+.fotobox img{display:block;max-width:88cqw;max-height:calc(84cqh - var(--bar));box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.fotobox figcaption{display:table-caption;caption-side:bottom;padding-top:1.3cqh;font-size:1.55cqh;line-height:1.45;color:var(--ink);opacity:.62;text-align:left}
+.fotobox .fq{opacity:.7;margin-left:.4em}
+.sanft .folie.an .fotobox figure{animation:fotoein 1.2s ease both}
+@keyframes fotoein{from{opacity:0}to{opacity:1}}
+/* 27.11.2026 Schieber, Bildvergleich, Klickpunkte */
+.sgriff{position:absolute;top:0;bottom:var(--bar);left:var(--x,50%);width:7cqw;margin-left:-3.5cqw;z-index:6;cursor:ew-resize;touch-action:none}
+.sgriff i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.55)}
+.sgriff i::after{content:'‹ ›';position:absolute;left:50%;top:50%;width:6cqh;height:6cqh;margin:-3cqh 0 0 -3cqh;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 2.6cqh/1 'Open Sans',sans-serif;color:#2B2727}
+.stitel{position:absolute;top:2.5cqh;z-index:5;padding:.9cqh 1.5cqh;background:rgba(250,247,242,.93);color:var(--ink);font:700 2.6cqh/1 'Montserrat',sans-serif;pointer-events:none}
+.stitel.l{left:2.5cqw}.stitel.r{right:2.5cqw}
+.kartenplatz .k2{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.bvbox{position:absolute;top:5.5cqh;left:6cqw;right:6cqw;bottom:calc(var(--bar) + 3.5cqh);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bv{position:relative;line-height:0}.bv img{display:block;max-width:88cqw;max-height:calc(80cqh - var(--bar))}
+.bv .bvr{position:absolute;left:0;top:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--x,50%))}
+.bv .sgriff{bottom:0}.bv .stitel{top:1.5cqh}.bv .stitel.l{left:1.5cqh}.bv .stitel.r{right:1.5cqh}
+.bvunter{align-self:stretch;padding-top:1.3cqh;font-size:1.55cqh;line-height:1.45;color:var(--ink);opacity:.62}.bvunter .fq{opacity:.7;margin-left:.4em}
+.kpunkt{appearance:none;border:0;padding:0;width:3.6cqh;height:3.6cqh;border-radius:50%;background:#fff;box-shadow:0 0 0 .55cqh #171782,0 2px 10px rgba(0,0,0,.5);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kpunkt::after{content:'';width:1.3cqh;height:1.3cqh;border-radius:50%;background:#171782}
+.kbox{position:absolute;inset:0 0 var(--bar) 0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh;padding:5cqh 6cqw;background:rgba(15,15,25,.62);cursor:zoom-out}
+.kbox.sicht{display:flex}.kbox img,.kbox video{max-width:100%;max-height:calc(100% - 7cqh);background:#fff;padding:.8cqh;box-shadow:0 4px 20px rgba(0,0,0,.45)}
+.kbu{color:#fff;font-size:2.2cqh;font-weight:600;text-align:center}.kbu .fq{font-weight:400;opacity:.75;margin-left:.5em;font-size:1.7cqh}
+#fort{position:fixed;left:0;bottom:0;height:3px;background:var(--peach);transition:.2s;z-index:9}
+</style></head><body class="sanft"><div id="buehne">
+<section class="folie an"><div class="mitte"><h1 class="titel">Wenn Fels zu Sand wird</h1></div><div class="leiste"><span>Die Erde in Bewegung – Wenn Fels zu Sand wird</span><span>01 / 02</span></div></section>
+<section class="folie kartefolie" data-stationen="[{&quot;center&quot;: [7.7, 46.26], &quot;zoom&quot;: 10.6, &quot;pitch&quot;: 55, &quot;bearing&quot;: 175, &quot;text&quot;: &quot;Wallis: das Turtmanntal zweigt südlich des Rhonetals ab.&quot;, &quot;linie_bis&quot;: 0, &quot;steckbrief&quot;: {&quot;titel&quot;: &quot;Turtmanntal, Oberwallis&quot;, &quot;zeilen&quot;: [[&quot;Lage&quot;, &quot;Seitental auf der Südseite des Rhonetals, zwischen Visp und Leuk&quot;], [&quot;Fluss&quot;, &quot;die Turtmänna, vom Turtmanngletscher bis zur Rhone bei Turtmann&quot;], [&quot;Darauf achten&quot;, &quot;Ganz hinten im Tal liegt der Turtmanngletscher. Dorthin fliegen wir.&quot;]]}}, {&quot;center&quot;: [7.7, 46.147], &quot;zoom&quot;: 12.4, &quot;pitch&quot;: 58, &quot;bearing&quot;: 175, &quot;dauer&quot;: 8000, &quot;text&quot;: &quot;Turtmanntal: abtragen, transportieren, ablagern.&quot;, &quot;drehen&quot;: false, &quot;linie_bis&quot;: 1, &quot;steckbrief&quot;: {&quot;titel&quot;: &quot;Turtmanntal: drei Schritte&quot;, &quot;zeilen&quot;: [[&quot;1 Abtragen&quot;, &quot;Der Turtmanngletscher schürft den Fels ab und nimmt Schutt mit.&quot;], [&quot;2 Transportieren&quot;, &quot;Eis und Schmelzwasser tragen das Material talabwärts.&quot;], [&quot;3 Ablagern&quot;, &quot;Im Bergsee kommt das Wasser zur Ruhe, Sand und Schlamm setzen sich ab.&quot;], [&quot;Darauf achten&quot;, &quot;Folgt dem Bach vom Gletscher bis in den See.&quot;]], &quot;quelle&quot;: &quot;Gletscher, See und Bach: OpenStreetMap&quot;}}]" data-ueb="{}" data-beschr="{}" data-linie="{&quot;farbe&quot;:&quot;#5EC8FF&quot;,&quot;rand&quot;:&quot;#0b2a4a&quot;,&quot;breite&quot;:1,&quot;stil&quot;:&quot;glow&quot;,&quot;daten&quot;:{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;name&quot;:&quot;Gletscherbach Turtmänna, Gletscher bis See&quot;},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[7.6921481,46.145256],[7.6925294,46.145924],[7.6926292,46.1469607],[7.6926517,46.1480661],[7.6923231,46.1483547],[7.6912328,46.1492676],[7.6901753,46.1515003],[7.690484,46.1523282],[7.6905236,46.1526792],[7.6909985,46.1532604],[7.6909668,46.1550808],[7.6919879,46.1559251],[7.6915446,46.1570984],[7.6920879,46.1582913],[7.6919273,46.1584718],[7.6917809,46.1586621],[7.6919487,46.1588599],[7.6919951,46.1592011],[7.691925,46.1593562],[7.6918614,46.1594967],[7.691768,46.1596968],[7.6918674,46.1598844],[7.6920643,46.1601326],[7.6920744,46.1603424],[7.692034,46.1605067],[7.6923419,46.1607305],[7.692665,46.1609333],[7.6926448,46.1610277],[7.6924892,46.161282],[7.6924681,46.1614088],[7.6926953,46.1615766],[7.6929123,46.1617724],[7.6929527,46.1618983],[7.692877,46.1620381],[7.6925741,46.1622094],[7.6924833,46.1625171],[7.6924328,46.1627723],[7.6921854,46.1629926],[7.6919936,46.1632653],[7.6925489,46.1635825],[7.6925039,46.1638418],[7.6925,46.1663]]}}]}}" data-flaechen="{&quot;stationen&quot;:[1],&quot;verzoegerung&quot;:2500,&quot;daten&quot;:{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;nr&quot;:1,&quot;name&quot;:&quot;Abtragen&quot;,&quot;farbe&quot;:&quot;#FF7A45&quot;,&quot;label&quot;:[7.7,46.128]},&quot;geometry&quot;:{&quot;type&quot;:&quot;Polygon&quot;,&quot;coordinates&quot;:[[[7.6921481,46.145256],[7.6925438,46.1446991],[7.6904296,46.1424064],[7.6911743,46.141694],[7.6916992,46.1407808],[7.6920798,46.1398725],[7.6900238,46.1377335],[7.6902856,46.1362324],[7.693062,46.1344574],[7.6938012,46.133727],[7.6965882,46.1330031],[7.700925,46.1319778],[7.7031326,46.1321067],[7.7046765,46.1315127],[7.7058241,46.1309458],[7.7090737,46.1303656],[7.7098328,46.1297202],[7.7111269,46.1279069],[7.7123783,46.1265129],[7.714108,46.1247366],[7.7152302,46.1231964],[7.7157037,46.1227895],[7.716004,46.1219603],[7.7157521,46.1217821],[7.7155761,46.1214492],[7.7157598,46.1212705],[7.7160924,46.1211303],[7.716139,46.1213789],[7.716504,46.1215459],[7.7171371,46.1221054],[7.7180965,46.1227123],[7.7183152,46.1227358],[7.7185893,46.122529],[7.7219683,46.1219665],[7.7228108,46.1214738],[7.7233094,46.1214916],[7.7248272,46.121041],[7.7251792,46.1203604],[7.7256149,46.1200013],[7.725226,46.119516],[7.7254164,46.1191274],[7.724676,46.1187249],[7.7239465,46.118605],[7.7201631,46.1190275],[7.7187274,46.1188115],[7.7182167,46.1188156],[7.7175973,46.1195701],[7.7181217,46.1201629],[7.7180159,46.1203502],[7.717893,46.1203955],[7.7175089,46.1200757],[7.7173058,46.119811],[7.7174012,46.1194682],[7.7177046,46.1192074],[7.7176695,46.1189245],[7.7170371,46.1183738],[7.7157627,46.1178897],[7.7146956,46.1178221],[7.7124023,46.1191463],[7.7112771,46.1205661],[7.7109595,46.1216579],[7.7102019,46.1222775],[7.7096565,46.1225428],[7.7090575,46.1226557],[7.7064662,46.1245865],[7.706455,46.1249998],[7.7027943,46.1267468],[7.7024032,46.1266177],[7.702576,46.1261589],[7.7041564,46.1249793],[7.7054394,46.1241544],[7.706379,46.123427],[7.707265,46.1224022],[7.7071143,46.122046],[7.7081717,46.120708],[7.7085361,46.1189973],[7.7090076,46.1175818],[7.7116808,46.1167644],[7.7135114,46.1168586],[7.7139198,46.1166324],[7.7136307,46.1159302],[7.7126763,46.1148609],[7.711874,46.1142089],[7.7099236,46.1149477],[7.7089842,46.1155997],[7.7085429,46.1155724],[7.7089371,46.1148114],[7.7091302,46.1141583],[7.7089159,46.113801],[7.7083209,46.1131388],[7.7066106,46.11387],[7.7040714,46.1146428],[7.7021026,46.1158166],[7.6985084,46.116686],[7.6949072,46.1171753],[7.6929936,46.1178468],[7.6904557,46.118584],[7.6877528,46.1211483],[7.6867696,46.1229336],[7.6858792,46.123805],[7.6854097,46.1245604],[7.6846183,46.1252416],[7.6836418,46.1267637],[7.6823576,46.1279433],[7.6825153,46.1282044],[7.6839119,46.129025],[7.6848042,46.1288952],[7.6853577,46.1287226],[7.6856613,46.1289188],[7.6834313,46.1309711],[7.6819309,46.1314907],[7.6814611,46.1314387],[7.6804478,46.1318329],[7.6799361,46.1321155],[7.6792773,46.1322755],[7.6780455,46.1320549],[7.6769451,46.1320525],[7.6763535,46.1323439],[7.6757574,46.1333661],[7.6756979,46.1340097],[7.6763584,46.1348117],[7.6765019,46.1354784],[7.6763338,46.1362315],[7.6773897,46.1371003],[7.6776652,46.1377772],[7.678825,46.1383206],[7.6801973,46.1382757],[7.6808719,46.1386883],[7.6815373,46.1386086],[7.6818058,46.1388809],[7.6824411,46.1389316],[7.6831558,46.1401626],[7.684094,46.1412886],[7.6846101,46.1421651],[7.6848121,46.1428609],[7.6855924,46.1441524],[7.6862964,46.1456442],[7.6870697,46.1457601],[7.6875898,46.1461636],[7.6878348,46.1465817],[7.6885047,46.1469598],[7.6890477,46.1470515],[7.6902891,46.1462562],[7.6909126,46.1457907],[7.692044,46.1457056],[7.6921481,46.145256]]]}},{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;nr&quot;:2,&quot;name&quot;:&quot;Transportieren&quot;,&quot;farbe&quot;:&quot;#FFD23F&quot;,&quot;label&quot;:[7.6985,46.1575]},&quot;geometry&quot;:{&quot;type&quot;:&quot;Polygon&quot;,&quot;coordinates&quot;:[[[7.689742967494855,46.15938197251409],[7.689698008739842,46.15979429698712],[7.68976224119924,46.16006684006136],[7.689962800510823,46.160456150788065],[7.690050436410001,46.16093099552452],[7.690198044169155,46.16118082250713],[7.690394201053373,46.161392216422534],[7.690425178610932,46.1616611813828],[7.690536479105481,46.161936287268034],[7.6904616450666055,46.16218988235352],[7.6899911116091655,46.162886736906565],[7.689919432058479,46.16329817728109],[7.689966342025614,46.1635730773291],[7.690087411999217,46.16383671844065],[7.690428605399986,46.16421375577641],[7.690425298059556,46.166298397890515],[7.690513967418664,46.166718636226456],[7.690802376759527,46.16712988611151],[7.6913909,46.1666012],[7.6915749,46.1665995],[7.6917415,46.1665263],[7.6918199,46.1661948],[7.6919139,46.1661935],[7.6920362,46.16648],[7.6920107,46.1666272],[7.6921907,46.1674376],[7.6924174,46.1674818],[7.6925096,46.1677262],[7.693100056664833,46.16768557778655],[7.693650733253193,46.16750439159036],[7.693965412010602,46.1673246267623],[7.694223775806255,46.16710548610238],[7.694415895864379,46.16685539106327],[7.694534389118881,46.166583952657064],[7.694574701940444,46.166301602109485],[7.694578464703322,46.163929903723286],[7.6946231896059825,46.16361140073992],[7.694589684051169,46.16332183800219],[7.69446977422821,46.16303642812922],[7.694492812886293,46.162945979325414],[7.694729657873499,46.162689602053575],[7.6948935287184534,46.16240982280966],[7.69499840595836,46.162139453264004],[7.695026678797541,46.16186005338767],[7.694936888518886,46.16145618571072],[7.694727150726704,46.16107536932281],[7.69471711031134,46.16072027137916],[7.6946174639504274,46.16044380334387],[7.694442082177811,46.16018632271716],[7.694108948835683,46.15989627677534],[7.693988920100598,46.159595900611784],[7.6940697727526155,46.15920894317272],[7.694025680938233,46.15880813977233],[7.694132027713818,46.158538881558215],[7.694148699373172,46.15812400766473],[7.693704383908908,46.15706077736938],[7.694035481426913,46.15615837739722],[7.694061679228044,46.15588190621812],[7.694011887264361,46.155607017794445],[7.693887930069335,46.15534378489884],[7.693694349822752,46.15510185320888],[7.693050736287473,46.15455937467014],[7.693073050119559,46.15327798350517],[7.693031865098282,46.15297289943942],[7.692899544358293,46.15268070119051],[7.692555538623075,46.152243273847425],[7.692337238990489,46.15154907175147],[7.693079054697399,46.1499828760741],[7.694276233137728,46.14896640340665],[7.694580314404097,46.148599635152515],[7.69471913531599,46.148187148994246],[7.694703694052843,46.14694014751507],[7.694573831805757,46.145677643599264],[7.694075587205008,46.14472048587181],[7.693769772134955,46.14435318955952],[7.6934861549631,46.14414981597769],[7.6927775338314595,46.143876780804916],[7.692176561494462,46.143808696364644],[7.6917482850654775,46.14383642045673],[7.6925438,46.1446991],[7.6921481,46.145256],[7.692044,46.1457056],[7.6909126,46.1457907],[7.6904270643701755,46.146153196929724],[7.690481220403095,46.146248072959075],[7.690566573560246,46.14756429512978],[7.689638891529925,46.14834103632531],[7.689332560374726,46.14868661839165],[7.688205361355515,46.15104615787263],[7.688117551403359,46.151315631677406],[7.688126730724087,46.151729317130155],[7.688430052867383,46.152569050727095],[7.688485623888613,46.152950344179125],[7.688619379831677,46.15325380304838],[7.6889171065356186,46.15363580150788],[7.688892249880441,46.15506321649483],[7.688930049344146,46.15535638956288],[7.68914324050163,46.15577110536759],[7.6897068906783375,46.15628357482279],[7.68949756547446,46.156862797992694],[7.68947054320393,46.15713452929627],[7.6895169696767445,46.15740498115013],[7.6898447626590025,46.15814590715273],[7.689713132747319,46.15854384282464],[7.689722025879125,46.15884055780924],[7.689835804371582,46.15916175346775],[7.689742967494855,46.15938197251409]]]}},{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;nr&quot;:3,&quot;name&quot;:&quot;Ablagern&quot;,&quot;farbe&quot;:&quot;#3DDBD9&quot;,&quot;label&quot;:[7.699,46.169]},&quot;geometry&quot;:{&quot;type&quot;:&quot;Polygon&quot;,&quot;coordinates&quot;:[[[7.691448849600008,46.16637448228997],[7.691263992541839,46.166393088452566],[7.691139303326047,46.16645858528886],[7.690447260756164,46.167088183937],[7.690388124975716,46.16720427345247],[7.690298757135138,46.1682268442951],[7.690701624009331,46.16883109586861],[7.6909469050789125,46.169064317906994],[7.690896847832081,46.16918018950195],[7.690889531709532,46.16959438674629],[7.691075153861126,46.16994459086167],[7.69120141936153,46.170014332104344],[7.691471216594141,46.17005681804766],[7.6922811632568076,46.169937658734725],[7.692633284645392,46.17003312948699],[7.692894444834516,46.16996976974542],[7.693021163832155,46.1701371453717],[7.693217906833604,46.17025405867391],[7.693921619427062,46.17036383359529],[7.694244945648077,46.17032387783405],[7.694621641641018,46.17019006582976],[7.695102790144897,46.16993041461617],[7.6952556265713925,46.16969701417715],[7.695261030146815,46.169340935109595],[7.695443018514627,46.16895929357295],[7.695450278954682,46.168419640129514],[7.695274809260177,46.168022723318686],[7.694260195584133,46.16769411976532],[7.693571222907494,46.16730524540859],[7.693322871932835,46.167334634451734],[7.692899527163414,46.167616666585594],[7.692825865831158,46.167623806440346],[7.692695237582593,46.16736528012759],[7.692479071171874,46.16725899597937],[7.692337893009892,46.1666233805212],[7.692355975876349,46.166442878664895],[7.692163353970961,46.16604906485313],[7.6919402263527985,46.16596808455443],[7.691632782949818,46.166010117430346],[7.691516681314087,46.1661148084756],[7.691448849600008,46.16637448228997]]]}}]}}" data-stil="mapbox://styles/mapbox/standard-satellite"><div class="kartenplatz"></div><div class="kartetext"></div><div class="profil"></div><button class="vergleichknopf" type="button"></button><div class="kbox"></div><div class="leiste"><span>Die Erde in Bewegung – Wenn Fels zu Sand wird</span><span>02 / 02</span></div></section>
+</div><canvas id="tafel"></canvas><canvas id="tafel2"></canvas><div id="stiftwahl"></div><div id="werkzeug"><button data-a="home" title="Zur Lektionsübersicht"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4.5l8.5 6.5"/><path d="M6 9.5V19.5h12V9.5"/></svg></button><span class="trenn heim"></span><button data-a="zurueck" title="Zurück"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button data-a="weiter" title="Weiter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><span class="trenn"></span><button data-a="stift" title="Finger und Maus schreiben (P). Der Apple Pencil schreibt immer."><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11.5 10V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14.5 10a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.8a5.5 5.5 0 0 1-4.3-2.1L4 14.3a1.5 1.5 0 0 1 2.3-1.9L8.5 15"/></svg></button><span class="trenn"></span><button class="wz" data-w="stift" title="Stift. Nochmals tippen: Dicke und Farbe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 18.6 18.2 9a2.1 2.1 0 0 0-3-3l-9.6 9.6"/><path d="M4.2 19.8l1.2-4.4 3.2 3.2z" style="fill:var(--f);stroke:var(--f)"/></svg></button><button class="wz" data-w="marker" title="Leuchtmarker. Nochmals tippen: Dicke und Farbe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.8 17.6 19.4 10a2.1 2.1 0 0 0-3-3l-7.6 7.6"/><path d="M8.8 14.6l-3.3 3.3 2.9 2.9 3.4-3.2z" style="fill:var(--m);stroke:var(--m)"/></svg></button><button class="wz" data-w="laser" title="Laserpointer (L)"><span class="laser"></span></button><button class="wz" data-w="radierer" title="Radierer: ganze Striche entfernen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 20 3.8 15.3a1.8 1.8 0 0 1 0-2.6l9-9a1.8 1.8 0 0 1 2.6 0l4.8 4.8a1.8 1.8 0 0 1 0 2.6L11 20z"/><path d="M8.2 8.4l7.4 7.4"/><path d="M8.5 20h11"/></svg></button><span class="trenn"></span><button data-a="rueck" title="Rückgängig (Z)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a5 5 0 0 1 0 10H11"/></svg></button><button data-a="vor" title="Wiederholen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14.5l5-5-5-5"/><path d="M20 9.5H9.5a5 5 0 0 0 0 10H13"/></svg></button><button data-a="mehr" title="Folie leeren, alle Notizen löschen"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button><span class="trenn"></span><button data-a="vollbild" title="Vollbild (F)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div id="fort"></div>
+<script>const TOKEN="pk.eyJ1IjoidGhqbyIsImEiOiJjbXdmaWNjZGcwYTJxMnlyMWRvYWJldzQ2In0.ZouAwT9dC6s-qPSOy37grQ";/* perfect-freehand 1.2.3, MIT License, Copyright (c) 2021 Stephen Ruiz Ltd, https://github.com/steveruizok/perfect-freehand */
+const PF=(()=>{const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*(.5-n))}const{min:a}=Math;function o(e,t,n){let r=a(1,t/n);return a(1,e+(a(1,1-r)-e)*(r*.275))}function s(e){return[-e[0],-e[1]]}function c(e,t){return[e[0]+t[0],e[1]+t[1]]}function l(e,t,n){return e[0]=t[0]+n[0],e[1]=t[1]+n[1],e}function u(e,t){return[e[0]-t[0],e[1]-t[1]]}function d(e,t,n){return e[0]=t[0]-n[0],e[1]=t[1]-n[1],e}function f(e,t){return[e[0]*t,e[1]*t]}function p(e,t,n){return e[0]=t[0]*n,e[1]=t[1]*n,e}function m(e,t){return[e[0]/t,e[1]/t]}function h(e){return[e[1],-e[0]]}function g(e,t){let n=t[0];return e[0]=t[1],e[1]=-n,e}function ee(e,t){return e[0]*t[0]+e[1]*t[1]}function _(e,t){return e[0]===t[0]&&e[1]===t[1]}function v(e){return Math.hypot(e[0],e[1])}function y(e,t){let n=e[0]-t[0],r=e[1]-t[1];return n*n+r*r}function b(e){return m(e,v(e))}function x(e,t){return Math.hypot(e[1]-t[1],e[0]-t[0])}function S(e,t,n){let r=Math.sin(n),i=Math.cos(n),a=e[0]-t[0],o=e[1]-t[1],s=a*i-o*r,c=a*r+o*i;return[s+t[0],c+t[1]]}function C(e,t,n,r){let i=Math.sin(r),a=Math.cos(r),o=t[0]-n[0],s=t[1]-n[1],c=o*a-s*i,l=o*i+s*a;return e[0]=c+n[0],e[1]=l+n[1],e}function w(e,t,n){return c(e,f(u(t,e),n))}function te(e,t,n,r){let i=n[0]-t[0],a=n[1]-t[1];return e[0]=t[0]+i*r,e[1]=t[1]+a*r,e}function T(e,t,n){return c(e,f(t,n))}const E=[0,0],D=[0,0],O=[0,0];function k(e,n){let r=T(e,b(h(u(e,c(e,[1,1])))),-n),i=[],a=1/13;for(let n=a;n<=1;n+=a)i.push(S(r,e,t*2*n));return i}function A(e,n,r){let i=[],a=1/r;for(let r=a;r<=1;r+=a)i.push(S(n,e,t*r));return i}function j(e,t,n){let r=u(t,n),i=f(r,.5),a=f(r,.51);return[u(e,i),u(e,a),c(e,a),c(e,i)]}function M(e,n,r,i){let a=[],o=T(e,n,r),s=1/i;for(let n=s;n<1;n+=s)a.push(S(o,e,t*3*n));return a}function ne(e,t,n){return[c(e,f(t,n)),c(e,f(t,n*.99)),u(e,f(t,n*.99)),u(e,f(t,n))]}function N(e,t,n){return e===!1||e===void 0?0:e===!0?Math.max(t,n):e}function re(e,t,n){return e.slice(0,10).reduce((e,r)=>{let i=r.pressure;return t&&(i=o(e,r.distance,n)),(e+i)/2},e[0].pressure)}function P(e,n={}){let{size:r=16,smoothing:a=.5,thinning:f=.5,simulatePressure:m=!0,easing:_=e=>e,start:v={},end:b={},last:x=!1}=n,{cap:S=!0,easing:w=e=>e*(2-e)}=v,{cap:T=!0,easing:P=e=>--e*e*e+1}=b;if(e.length===0||r<=0)return[];let F=e[e.length-1].runningLength,I=N(v.taper,r,F),L=N(b.taper,r,F),R=(r*a)**2,z=[],B=[],V=re(e,m,r),H=i(r,f,e[e.length-1].pressure,_),U,W=e[0].vector,G=e[0].point,K=G,q=G,J=K,Y=!1;for(let n=0;n<e.length;n++){let{pressure:a}=e[n],{point:s,vector:h,distance:v,runningLength:b}=e[n],x=n===e.length-1;if(!x&&F-b<3)continue;f?(m&&(a=o(V,v,r)),H=i(r,f,a,_)):H=r/2,U===void 0&&(U=H);let S=b<I?w(b/I):1,T=F-b<L?P((F-b)/L):1;H=Math.max(.01,H*Math.min(S,T));let k=(x?e[n]:e[n+1]).vector,A=x?1:ee(h,k),j=ee(h,W)<0&&!Y,M=A!==null&&A<0;if(j||M){g(E,W),p(E,E,H);for(let e=0;e<=1;e+=.07692307692307693)d(D,s,E),C(D,D,s,t*e),q=[D[0],D[1]],z.push(q),l(O,s,E),C(O,O,s,t*-e),J=[O[0],O[1]],B.push(J);G=q,K=J,M&&(Y=!0);continue}if(Y=!1,x){g(E,h),p(E,E,H),z.push(u(s,E)),B.push(c(s,E));continue}te(E,k,h,A),g(E,E),p(E,E,H),d(D,s,E),q=[D[0],D[1]],(n<=1||y(G,q)>R)&&(z.push(q),G=q),l(O,s,E),J=[O[0],O[1]],(n<=1||y(K,J)>R)&&(B.push(J),K=J),V=a,W=h}let X=[e[0].point[0],e[0].point[1]],Z=e.length>1?[e[e.length-1].point[0],e[e.length-1].point[1]]:c(e[0].point,[1,1]),Q=[],$=[];if(e.length===1){if(!(I||L)||x)return k(X,U||H)}else{I||L&&e.length===1||(S?Q.push(...A(X,B[0],13)):Q.push(...j(X,z[0],B[0])));let t=h(s(e[e.length-1].vector));L||I&&e.length===1?$.push(Z):T?$.push(...M(Z,t,H,29)):$.push(...ne(Z,t,H))}return z.concat($,B.reverse(),Q)}const F=[0,0];function I(e){return e!=null&&e>=0}function L(e,t={}){let{streamline:i=.5,size:a=16,last:o=!1}=t;if(e.length===0)return[];let s=.15+(1-i)*.85,l=Array.isArray(e[0])?e:e.map(({x:e,y:t,pressure:r=n})=>[e,t,r]);if(l.length===2){let e=l[1];l=l.slice(0,-1);for(let t=1;t<5;t++)l.push(w(l[0],e,t/4))}l.length===1&&(l=[...l,[...c(l[0],r),...l[0].slice(2)]]);let u=[{point:[l[0][0],l[0][1]],pressure:I(l[0][2])?l[0][2]:.25,vector:[...r],distance:0,runningLength:0}],f=!1,p=0,m=u[0],h=l.length-1;for(let e=1;e<l.length;e++){let t=o&&e===h?[l[e][0],l[e][1]]:w(m.point,l[e],s);if(_(m.point,t))continue;let r=x(t,m.point);if(p+=r,e<h&&!f){if(p<a)continue;f=!0}d(F,m.point,t),m={point:t,pressure:I(l[e][2])?l[e][2]:n,vector:b(F),distance:r,runningLength:p},u.push(m)}return u[0].vector=u[1]?.vector||[0,0],u}function R(e,t={}){return P(L(e,t),t)}var z=R;return R})();
+
+const f=[...document.querySelectorAll('.folie')];let i=0,busy=false;const HOCH=document.body.classList.contains('hoch');
+// Karte (13.11.2026): eine Mapbox-Karte pro Deck. Weiter/zurück fliegt zuerst durch die Stationen.
+let KM=null,KD=null,KSTIL=null,st=0;
+function istKarte(s){return !!s&&s.classList.contains('kartefolie')}
+function stationen(s){return JSON.parse(s.dataset.stationen)}
+function K(){return istKarte(f[i])?i+'.'+st:i}
+function karteText(s){const t=s.querySelector('.kartetext'),o=stationen(s)[st],x=o.text||'',sb=o.steckbrief;t.classList.remove('sicht');t.offsetHeight;if(sb){const e=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));t.classList.add('steck');t.classList.remove('zu');t.innerHTML='<div class="st">'+e(sb.titel||x)+'</div>'+(sb.zeilen||[]).map(z=>'<div class="sz"><span class="sk">'+e(z[0])+'</span><span>'+e(z[1])+'</span></div>').join('')+(sb.quelle?'<div class="sq">'+e(sb.quelle)+'</div>':'')}else{t.classList.remove('steck');t.textContent=x}if(x||sb)t.classList.add('sicht')}
+let UEBWARTE=false;
+function ueberlagerung(s){if(!KM)return;
+ // 16.11.2026: Stil noch am Laden (Kacheln) -> nicht aufgeben, sondern beim nächsten Ruhezustand nachholen
+ if(!(KM.isStyleLoaded()||(KM.style&&KM.style._loaded))){if(!UEBWARTE){UEBWARTE=true;setTimeout(()=>{UEBWARTE=false;if(f[i]===s)ueberlagerung(s)},300)}return}const u=s&&istKarte(s)?JSON.parse(s.dataset.ueb||'{}'):{};
+ if(KM.getLayer('ueb')&&KM.getSource('ueb').tiles&&KM.getSource('ueb').tiles[0]!==u.kacheln){KM.removeLayer('ueb');KM.removeSource('ueb')}
+ if(s&&istKarte(s)&&!KM.getSource('ueb'))delete s.dataset.uebAkt;
+ // 27.11.2026: Beim schnellen Blättern während des Vorladens wirft addSource «Style is not done loading» (Standard-Stil mit Imports) -> später nochmals
+ if(u.kacheln&&!KM.getSource('ueb')){try{KM.addSource('ueb',{type:'raster',tiles:[u.kacheln],tileSize:256,maxzoom:u.max_zoom||7});
+  KM.addLayer({id:'ueb',type:'raster',source:'ueb',paint:{'raster-opacity':0,'raster-opacity-transition':{duration:1500},'raster-fade-duration':0}},KM.getLayer('linie-rand')?'linie-rand':(KM.getLayer('orte')?'orte':undefined))}
+  catch(e){try{if(KM.getSource('ueb')&&!KM.getLayer('ueb'))KM.removeSource('ueb')}catch(e2){}if(!UEBWARTE){UEBWARTE=true;setTimeout(()=>{UEBWARTE=false;if(f[i]===s)ueberlagerung(s)},300)}return}}
+ if(KM.getLayer('ueb'))KM.setPaintProperty('ueb','raster-opacity',u.kacheln?(u.deckkraft||.7):0)}
+// Eigene Beschriftung (15.11.2026): Ortsnamen der Grundkarte aus, nur die Orte aus der Spezifikation, in Thierrys Schrift
+function beschriftung(){if(!KM)return;const s=f.find(istKarte);const b=s?JSON.parse(s.dataset.beschr||'{}'):{};if(!b.orte)return;
+ try{KM.setConfigProperty('basemap','showPlaceLabels',false)}catch(e){}
+ try{if(KM.getSource('orte'))return;
+ KM.addSource('orte',{type:'geojson',data:{type:'FeatureCollection',features:b.orte.map(o=>({type:'Feature',properties:{n:o.name,t:o.typ||'land',z:o.ab||0},geometry:{type:'Point',coordinates:o.ort}}))}});
+ const ff=[(b.schrift||'Open Sans')+' Semibold','Arial Unicode MS Regular'];
+ KM.addLayer({id:'orte',type:'symbol',source:'orte',filter:['>=',['zoom'],['get','z']],layout:{'text-field':['get','n'],'text-font':ff,
+  'text-size':['interpolate',['linear'],['zoom'],1,['match',['get','t'],'land',11,'stadt',12,10],6,['match',['get','t'],'land',16,'stadt',13,14]],
+  'text-transform':['match',['get','t'],'land','uppercase','none'],'text-letter-spacing':['match',['get','t'],'land',0.12,0.02],'text-allow-overlap':false,'text-padding':4},
+  paint:{'text-color':['match',['get','t'],'meer','#D9E8F2','#FFFFFF'],'text-halo-color':'rgba(20,20,30,0.85)','text-halo-width':1.3,'text-halo-blur':0.4}})}catch(e){console.log('beschriftung',e)}}
+// Satellit pro Station (15.11.2026): Rasterebene über der Grundkarte, blendet nach dem Anflug weich ein
+function satEbene(){if(!KM||!KM.isStyleLoaded()||KM.getLayer('sat')||!f.some(s=>istKarte(s)&&stationen(s).some(o=>o.satellit)))return;KM.addSource('sat',{type:'raster',tiles:['https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.jpg90?access_token='+mapboxgl.accessToken],tileSize:256,maxzoom:19,attribution:'© Mapbox © Maxar'});
+ KM.addLayer({id:'sat',type:'raster',source:'sat',paint:{'raster-opacity':0,'raster-fade-duration':0}},KM.getLayer('ueb')?'ueb':(KM.getLayer('g-diffus')?'g-diffus':(KM.getLayer('profillinie-rand')?'profillinie-rand':undefined)))}
+function satDeckkraft(w,ms){if(!KM||!KM.getLayer('sat'))return;KM.setPaintProperty('sat','raster-opacity-transition',{duration:ms,delay:0});KM.setPaintProperty('sat','raster-opacity',w);
+ // Beschriftungen der Grundkarte (z.B. Höhenkoten) liegen sonst über dem Satellitenbild: mit ausblenden
+ for(const l of KM.getStyle().layers)if(l.type==='symbol'){try{KM.setPaintProperty(l.id,'text-opacity-transition',{duration:ms,delay:0});KM.setPaintProperty(l.id,'text-opacity',1-w)}catch(e){}}}
+// Flug (15.11.2026, zweite Fassung): Mapbox misst den Zoom ab der Geländehöhe unter der Kartenmitte. Über Bergen hüpft die
+// Kamera darum auf und ab. Lösung: Gelände vor dem Abflug weich absenken, flach fliegen, nach der Ankunft Berge wieder
+// aufrichten (1.6 s) und erst dann das Satellitenbild einblenden. Sprung statt Flug beim Betreten der Folie.
+const UEBERHOEHUNG=1.3;let FLUG=0,TERR=UEBERHOEHUNG;
+function gelaende(ziel,ms,nr,fertig){const von=TERR,t0=performance.now();
+ function schritt(t){if(FLUG!==nr)return;const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;TERR=von+(ziel-von)*e;
+  terrSet(TERR);if(x<1)requestAnimationFrame(schritt);else if(fertig)fertig()}
+ if(ms<=0){TERR=ziel;terrSet(ziel);if(fertig)fertig();return}requestAnimationFrame(schritt)}
+function terrSet(v){try{KM.setTerrain({source:'dem',exaggeration:v})}catch(e){}if(K2)try{K2.setTerrain({source:'dem',exaggeration:v})}catch(e){}}
+// Freier Flug (seit 29.11.2026 Standard, von Thierry an DEB22 geprüft): Kamera in fester Höhe über Meer führen statt flyTo.
+// Dann hüpft sie über Bergen nicht, und das Relief bleibt während des Flugs stehen. Nur zwischen Stationen ab Zoom 6;
+// weite Flüge und Globus fliegen mit flyTo, aber ebenfalls ohne Absenken. Alter Flug (Relief absenken): Station
+// "flachflug": true oder URL ?flachflug.
+const FLACH_URL=/[?&]flachflug(?![a-z])/.test(location.search);
+function ctcPx(){try{const c=KM.transform.cameraToCenterDistance;if(c>0)return c}catch(e){}return 1.5*(KD.clientHeight||600)}
+function freiFlug(ziel,dauer,nr,fertig){
+ const r=Math.PI/180,ctc=ctcPx(),z0=KM.getZoom(),z1=ziel.zoom;
+ const D0=ctc/(512*Math.pow(2,z0)),D1=ctc/(512*Math.pow(2,z1));
+ const p0=KM.getPitch(),p1=ziel.pitch||0,b0=KM.getBearing();let b1=ziel.bearing||0;b1=b0+((((b1-b0)%360)+540)%360-180);
+ const pos0=KM.getFreeCameraOptions().position;
+ const T0={x:pos0.x+D0*Math.sin(p0*r)*Math.sin(b0*r),y:pos0.y-D0*Math.sin(p0*r)*Math.cos(b0*r),z:pos0.z-D0*Math.cos(p0*r)};
+ const M1=mapboxgl.MercatorCoordinate.fromLngLat(ziel.center,0),m1=M1.meterInMercatorCoordinateUnits();
+ const L=Math.hypot(M1.x-T0.x,M1.y-T0.y),Dbuckel=Math.max(0,L*0.9-Math.max(D0,D1));
+ if(Math.min(z0,z1)<6||Math.max(D0,D1)+Dbuckel>ctc/(512*64))return false;
+ const ter0=TERR,terZ=Math.min(TERR,UEBERHOEHUNG);let e1=null;const t0=performance.now();
+ function hoehe(){let h=null;try{h=KM.queryTerrainElevation(ziel.center,{exaggerated:false})}catch(e){}return h}
+ function schritt(t){if(FLUG!==nr)return;const u=Math.min(1,(t-t0)/dauer),s=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  const ex=ter0+(terZ-ter0)*s;if(Math.abs(ex-TERR)>1e-3){TERR=ex;terrSet(ex)}
+  const h=hoehe();if(h!=null)e1=e1==null?h:e1+(h-e1)*0.08;const z1m=(e1||0)*ex*m1;
+  const tx=T0.x+(M1.x-T0.x)*s,ty=T0.y+(M1.y-T0.y)*s,tz=T0.z+(z1m-T0.z)*s;
+  const D=Math.exp(Math.log(D0)+(Math.log(D1)-Math.log(D0))*s)+Dbuckel*Math.sin(Math.PI*u);
+  const p=p0+(p1-p0)*s,b=b0+(b1-b0)*s,fc=KM.getFreeCameraOptions();
+  fc.position=new mapboxgl.MercatorCoordinate(tx-D*Math.sin(p*r)*Math.sin(b*r),ty+D*Math.sin(p*r)*Math.cos(b*r),tz+D*Math.cos(p*r));
+  fc.setPitchBearing(p,b);KM.setFreeCameraOptions(fc);
+  if(u<1)requestAnimationFrame(schritt);else if(fertig)fertig()}
+ requestAnimationFrame(schritt);return true}
+// Plattengrenzen und Querschnitt (15.11.2026)
+const GFARBE={graben:'#c8584f',ruecken:'#f07a3a',sub_ok:'#26338f',sub_oo:'#9b5de5',kollision:'#151515',transform:'#ffe14d',diffus:'#2a2a2a'};
+const GNAME={graben:'Grabenbruch',ruecken:'Mittelozean. Rücken',sub_ok:'Subduktion ozean.–kont.',sub_oo:'Subduktion ozean.–ozean.',kollision:'Kollision',transform:'Transformstörung',diffus:'übrige Grenze'};
+function grenzenEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return}
+ if(!KM.getSource('profillinie')){KM.addSource('profillinie',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  KM.addLayer({id:'profillinie-rand',type:'line',source:'profillinie',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#151515','line-width':5,'line-opacity':.55}});
+  KM.addLayer({id:'profillinie',type:'line',source:'profillinie',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#ffffff','line-width':2.5,'line-dasharray':[2,1.2]}});
+  KM.addLayer({id:'profilpunkte',type:'circle',source:'profillinie',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':5,'circle-color':'#ffffff','circle-stroke-color':'#151515','circle-stroke-width':2}})}
+ const s=f.find(x=>istKarte(x)&&x.dataset.grenzen);if(!s||KM.getSource('grenzen'))return;
+ KM.addSource('grenzen',{type:'geojson',data:JSON.parse(s.dataset.grenzen)});
+ const B=(k,extra)=>Object.assign({type:'line',source:'grenzen',filter:['==',['get','k'],k],layout:{'line-join':'round'}},extra),w=(a,b)=>['interpolate',['linear'],['zoom'],1,a,6,b],vor=KM.getLayer('profillinie-rand')?'profillinie-rand':undefined;
+ [B('diffus',{id:'g-diffus',paint:{'line-color':'#2a2a2a','line-width':w(.6,1.2),'line-opacity':.7,'line-dasharray':[5,4]}}),
+  B('transform',{id:'g-transform',paint:{'line-color':'#ffe14d','line-width':w(1.2,2.4),'line-dasharray':[2.5,1.5]}}),
+  B('ruecken',{id:'g-ruecken',paint:{'line-color':'#f07a3a','line-width':w(1.4,3)}}),
+  B('graben',{id:'g-graben-band',paint:{'line-color':'#e9e4da','line-width':w(4,9),'line-opacity':.75}}),
+  B('graben',{id:'g-graben',paint:{'line-color':'#c8584f','line-width':w(4,9),'line-opacity':.9,'line-dasharray':[0.16,0.28]}}),
+  B('kollision',{id:'g-kollision-rand',paint:{'line-color':'#f4f1e8','line-width':w(3,6),'line-opacity':.6}}),
+  B('kollision',{id:'g-kollision',paint:{'line-color':'#151515','line-width':w(1.6,3.2)}}),
+  B('sub_ok',{id:'g-sub-ok',paint:{'line-color':'#26338f','line-width':w(1.5,3.2)}}),
+  B('sub_oo',{id:'g-sub-oo',paint:{'line-color':'#9b5de5','line-width':w(1.5,3.2)}})].forEach(l=>KM.addLayer(l,vor))}
+function zahl(n){return Math.round(n).toLocaleString('de-CH').replace(/’/g,"'")}
+function profil(s){const o=stationen(s)[st],box=s.querySelector('.profil');if(!box)return;const p=o.profil;
+ if(KM&&KM.getSource('profillinie'))KM.getSource('profillinie').setData(p?{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'LineString',coordinates:p.linie}},{type:'Feature',geometry:{type:'Point',coordinates:p.linie[0]}},{type:'Feature',geometry:{type:'Point',coordinates:p.linie[1]}}]}:{type:'FeatureCollection',features:[]});
+ box.classList.remove('sicht');if(!p){return}
+ const W=1000,H=200,h=p.h,mx=Math.max(...h,0),mn=Math.min(...h,0),y=v=>H-(v-mn)/((mx-mn)||1)*H,X=k=>k/(h.length-1)*W,y0=y(0);
+ let pts=h.map((v,k)=>X(k).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+ if(mn<0)svg+=`<rect x="0" y="${y0}" width="${W}" height="${H-y0}" fill="#9DB4E0" opacity=".55"/>`;
+ svg+=`<polygon points="0,${H} ${pts} ${W},${H}" fill="#2B2727"/><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="#2B2727" stroke-width="1" stroke-dasharray="4 4" opacity=".5" vector-effect="non-scaling-stroke"/>`;
+ for(const g of p.grenzen||[]){const gx=g.x*W;svg+=`<line x1="${gx}" x2="${gx}" y1="-6" y2="${H}" stroke="${GFARBE[g.k]||'#000'}" stroke-width="3" vector-effect="non-scaling-stroke"${g.k==='kollision'?'':''}/>`}
+ svg+='</svg>';
+ let lab='';for(const g of p.grenzen||[]){lab+=`<div style="position:absolute;top:.6cqh;left:calc(2cqw + ${g.x} * (100% - 4cqw));transform:translateX(${g.x>.8?'-100%':g.x<.2?'0':'-50%'});font-size:1.8cqh;white-space:nowrap;background:${GFARBE[g.k]};color:${['transform','ruecken'].includes(g.k)?'#2B2727':'#fff'};padding:0 .6cqh">${GNAME[g.k]||g.k}</div>`}
+ box.innerHTML=`<div class="pk l">${p.links}</div><div class="pk r">${p.rechts}</div>${lab}${svg}<div class="pf"><span>${zahl(p.km)} km</span><span>höchster Punkt ${zahl(mx)} m${mn<0?' · tiefster '+zahl(mn)+' m':''} · stark überhöht</span></div>`;
+ box.offsetHeight;box.classList.add('sicht')}
+// 16.11.2026: Stationsfeld "vergleich": {"zeit": "2023-08-01T00:00:00Z", "jahr": "2023", "standard": "2024"} zeigt einen Knopf, der die WMS-Ebene auf einen anderen Monat umschaltet
+function vergleich(s,an){const o=stationen(s)[st]||{},v=o.vergleich,k=s.querySelector('.vergleichknopf');if(!k)return;
+ const u=JSON.parse(s.dataset.ueb||'{}');an=!!(v&&an);
+ if(KM&&KM.getSource('ueb')&&u.kacheln){const url=an?u.kacheln.replace(/TIME=[^&]*/,'TIME='+v.zeit):u.kacheln;
+  if((s.dataset.uebAkt||u.kacheln)!==url){s.dataset.uebAkt=url;try{const vor=KM.getLayer('orte')?'orte':undefined;KM.removeLayer('ueb');KM.removeSource('ueb');
+   KM.addSource('ueb',{type:'raster',tiles:[url],tileSize:256,maxzoom:u.max_zoom||7});KM.addLayer({id:'ueb',type:'raster',source:'ueb',paint:{'raster-opacity':u.deckkraft||.7,'raster-fade-duration':0}},vor)}catch(e){console.log('vergleich',e)}}}
+ const jahr=an?v.jahr:(v&&v.standard)||'2024',alt=an?(v.standard||'2024'):v&&v.jahr;
+ s.querySelectorAll('.kartelegende .lt,.kartelegende .lq').forEach(e=>{if(!e.dataset.orig)e.dataset.orig=e.textContent;e.textContent=an?e.dataset.orig.replaceAll(v.standard||'2024',v.jahr):e.dataset.orig});
+ k.classList.toggle('sicht',!!v);k.classList.toggle('an',an);if(v)k.textContent=an?'Zurück zu '+(v.standard||'2024'):'Vergleich '+v.jahr;k.dataset.an=an?'1':''}
+function karteFlug(s,springen){const o=stationen(s)[st];if(!KM)return;KM.stop();const nr=++FLUG;vergleich(s,false);
+ try{grenzenEbene()}catch(e){console.log('grenzen',e)}satEbene();let ziel={center:o.center,zoom:o.zoom,pitch:o.pitch||0,bearing:o.bearing||0,padding:{top:0,bottom:0,left:0,right:0}};
+ // Profilstationen: Profillinie läuft von links nach rechts über den Bildschirm, über dem Querschnitt, ohne Drehen
+ if(o.profil){const A=o.profil.linie[0],Bp=o.profil.linie[1],r=Math.PI/180,az=Math.atan2(Math.sin((Bp[0]-A[0])*r)*Math.cos(Bp[1]*r),Math.cos(A[1]*r)*Math.sin(Bp[1]*r)-Math.sin(A[1]*r)*Math.cos(Bp[1]*r)*Math.cos((Bp[0]-A[0])*r))/r;
+  const H=KD.clientHeight||600,pad={top:H*.08,bottom:H*.40,left:KD.clientWidth*.08,right:KD.clientWidth*.08},br=az-90,pt=o.pitch!=null?Math.min(o.pitch,50):40;
+  try{const c=KM.cameraForBounds([[Math.min(A[0],Bp[0]),Math.min(A[1],Bp[1])],[Math.max(A[0],Bp[0]),Math.max(A[1],Bp[1])]],{padding:pad,bearing:br,pitch:pt});if(c)ziel={center:c.center,zoom:c.zoom,pitch:pt,bearing:br,padding:{top:0,bottom:0,left:0,right:0}}}catch(e){}}
+ // 16.11.2026: "schwenken": {"grad": 8, "dauer": 120000} dreht nach der Ankunft gaaanz langsam weiter (linear, stoppt beim Weiterschalten)
+ const drehen=()=>{if(o.profil||FLUG!==nr||!istKarte(f[i]))return;if(o.drehen)KM.easeTo({bearing:KM.getBearing()+90,duration:30000,easing:t=>t,essential:true});
+  else if(o.schwenken){const w=o.schwenken===true?{}:o.schwenken;KM.easeTo({bearing:KM.getBearing()+(w.grad||8),duration:w.dauer||120000,easing:t=>t,essential:true})}};
+ const ankunft=()=>{if(FLUG!==nr)return;gelaende(UEBERHOEHUNG,1600,nr,()=>{if(o.relief)setTimeout(()=>{if(FLUG===nr)gelaende(o.relief,3500,nr)},500);if(o.satellit&&KM.getPaintProperty('sat','raster-opacity')<1)satDeckkraft(1,2200);setTimeout(drehen,300)})};
+ if(springen){satDeckkraft(0,0);KM.jumpTo(ziel);gelaende(UEBERHOEHUNG,0,nr);linieSetzen(linieZiel(s));if(o.relief)setTimeout(()=>{if(FLUG===nr)gelaende(o.relief,3500,nr)},900);if(o.satellit)satDeckkraft(1,1200);setTimeout(drehen,300)}
+ else{const dauer=o.dauer||6000;if(!o.satellit)satDeckkraft(0,700);
+  const frei=!o.flachflug&&!FLACH_URL;
+  if(frei&&freiFlug(ziel,dauer,nr,ankunft))linieAnim(linieZiel(s),dauer,nr);
+  // Weite Flüge und Globus: Relief stehen lassen und normal mit flyTo fliegen (29.11.2026)
+  else if(frei){linieAnim(linieZiel(s),dauer,nr);KM.flyTo({...ziel,duration:dauer,curve:1.4,essential:true});setTimeout(ankunft,dauer+100)}
+  else gelaende(0,700,nr,()=>{if(FLUG!==nr)return;linieAnim(linieZiel(s),dauer,nr);KM.flyTo({...ziel,duration:dauer,curve:1.4,essential:true});setTimeout(ankunft,dauer+100)})}
+ karteText(s);profil(s);punkteZeigen(s);flaechenZeigen(s);const kb=s.querySelector('.kbox');if(kb)kb.classList.remove('sicht')}
+// Fluss (27.11.2026): Linie aus der GeoJSON in data-fluss, leuchtend hellblau mit dunklem Rand, liegt unter den Ortsnamen
+function flussEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return}
+ const s=f.find(x=>istKarte(x)&&x.dataset.fluss);if(!s||KM.getLayer('fluss'))return;const fl=JSON.parse(s.dataset.fluss);
+ if(!KM.getSource('flussquelle'))KM.addSource('flussquelle',{type:'geojson',data:fl.daten});
+ const slot=/mapbox\/standard/.test(KSTIL)?{slot:'middle'}:{},w=(a,b)=>['interpolate',['linear'],['zoom'],7,a,14,b];
+ KM.addLayer(Object.assign({id:'fluss-rand',type:'line',source:'flussquelle',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#0b2a4a','line-width':w(3,9),'line-opacity':.5}},slot));
+ KM.addLayer(Object.assign({id:'fluss',type:'line',source:'flussquelle',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':fl.farbe||'#5EC8FF','line-width':w(1.6,5)}},slot))}
+// 27.11.2026 Linie, die sich mitzeichnet: "linie": {"datei": "...geojson"} (eine LineString in Fliessrichtung),
+// pro Station "linie_bis": 0.4 = bis hier ist die Linie gezeichnet (Anteil der Länge). Gezeichnet wird während des Flugs.
+let LIP=0;
+function linieEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return}
+ const s=f.find(x=>istKarte(x)&&x.dataset.linie);if(!s||KM.getLayer('linie'))return;const L=JSON.parse(s.dataset.linie);
+ if(!KM.getSource('linieq'))KM.addSource('linieq',{type:'geojson',data:L.daten,lineMetrics:true});
+ // Mit Überlagerung (z.B. Schiffsverkehr) liegt die Linie zuoberst, sonst unter den Ortsnamen
+ const mitUeb=!!JSON.parse(s.dataset.ueb||'{}').kacheln,slot=/mapbox\/standard/.test(KSTIL)&&!mitUeb?{slot:'middle'}:{},b=L.breite||1,w=(a,c)=>['interpolate',['linear'],['zoom'],3,a*b,14,c*b],t=[Math.min(LIP,.99999),1];
+ const lay={'line-join':'round','line-cap':'round'},fb=L.farbe||'#5EC8FF';
+ // 29.11.2026 Linienstile: glow = weicher Lichthof, heller Kern; klar = weisser Rand; sonst dunkler Rand wie bisher
+ if(L.stil==='glow'){KM.addLayer(Object.assign({id:'linie-glow',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(10,28),'line-blur':w(6,16),'line-opacity':.45,'line-trim-offset':t}},slot));
+  KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(3,7),'line-blur':1,'line-opacity':.75,'line-trim-offset':t}},slot));
+  KM.addLayer(Object.assign({id:'linie',type:'line',source:'linieq',layout:lay,paint:{'line-color':'#EAFBFF','line-width':w(1,2.4),'line-opacity':.95,'line-trim-offset':t}},slot));return}
+ if(L.stil==='klar'){KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':'#ffffff','line-width':w(4,10),'line-opacity':.85,'line-trim-offset':t}},slot));
+  KM.addLayer(Object.assign({id:'linie',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(2,5),'line-trim-offset':t}},slot));return}
+ KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':L.rand||'#0b2a4a','line-width':w(3.5,9),'line-opacity':.55,'line-trim-offset':t}},slot));
+ KM.addLayer(Object.assign({id:'linie',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(2,5),'line-trim-offset':t}},slot))}
+function linieZiel(s){const S=stationen(s);let z=0;for(let k=0;k<=st&&k<S.length;k++)if(S[k].linie_bis!=null)z=S[k].linie_bis;return z}
+function linieSetzen(p){LIP=Math.max(0,Math.min(1,p));const t=[Math.min(LIP,.99999),1];['linie','linie-rand','linie-glow'].forEach(id=>{try{if(KM&&KM.getLayer(id))KM.setPaintProperty(id,'line-trim-offset',t)}catch(e){}})}
+function linieAnim(ziel,ms,nr){const von=LIP,t0=performance.now();if(von===ziel)return;function sch(t){if(FLUG!==nr)return;const x=Math.min(1,(t-t0)/ms);linieSetzen(von+(ziel-von)*x);if(x<1)requestAnimationFrame(sch)}requestAnimationFrame(sch)}
+function linieSichtbar(s){['linie','linie-rand','linie-glow'].forEach(id=>{try{if(KM&&KM.getLayer(id))KM.setLayoutProperty(id,'visibility',s&&s.dataset.linie?'visible':'none')}catch(e){}})}
+// 29.11.2026 Flächen: "flaechen": {"datei": "...geojson", "stationen": [1]}; Features mit nr, name, farbe, label [lon,lat].
+// Schraffur plus leichter Farbton, Rand, Etikett. Blendet nach der Ankunft ein (verzoegerung ms).
+let FMARK=[],FTOK=0;
+function schraffur(c){const n=24,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');x.strokeStyle=c;x.lineWidth=3;x.beginPath();for(let k=-n;k<=n;k+=8){x.moveTo(k,n);x.lineTo(k+n,0)}x.stroke();return x.getImageData(0,0,n,n)}
+function flaechenEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return}
+ const s=f.find(x=>istKarte(x)&&x.dataset.flaechen);if(!s||KM.getLayer('flaeche-rand'))return;const F=JSON.parse(s.dataset.flaechen);
+ if(!KM.getSource('flaecheq'))KM.addSource('flaecheq',{type:'geojson',data:F.daten});
+ F.daten.features.forEach(ft=>{const id='schraff-'+ft.properties.nr;if(!KM.hasImage(id))KM.addImage(id,schraffur(ft.properties.farbe),{pixelRatio:2})});
+ const slot=/mapbox\/standard/.test(KSTIL)?{slot:'top'}:{},aus={visibility:'none'};
+ KM.addLayer(Object.assign({id:'flaeche-ton',type:'fill',source:'flaecheq',layout:aus,paint:{'fill-color':['get','farbe'],'fill-opacity':0,'fill-opacity-transition':{duration:900}}},slot));
+ KM.addLayer(Object.assign({id:'flaeche',type:'fill',source:'flaecheq',layout:aus,paint:{'fill-pattern':['concat','schraff-',['to-string',['get','nr']]],'fill-opacity':0,'fill-opacity-transition':{duration:900}}},slot));
+ KM.addLayer(Object.assign({id:'flaeche-rand',type:'line',source:'flaecheq',layout:Object.assign({'line-join':'round'},aus),paint:{'line-color':['get','farbe'],'line-width':2.4,'line-opacity':0,'line-opacity-transition':{duration:900}}},slot))}
+function flaechenZeigen(s){FMARK.forEach(m=>m.remove());FMARK=[];const tok=++FTOK,F=s&&s.dataset.flaechen?JSON.parse(s.dataset.flaechen):null,an=!!(KM&&F&&F.stationen.includes(st)),ids={'flaeche-ton':['fill-opacity',.22],'flaeche':['fill-opacity',.9],'flaeche-rand':['line-opacity',.95]};
+ for(const id in ids){try{if(KM&&KM.getLayer(id)){KM.setPaintProperty(id,ids[id][0],0);KM.setLayoutProperty(id,'visibility',an?'visible':'none')}}catch(e){}}
+ if(!an)return;setTimeout(()=>{if(tok!==FTOK)return;for(const id in ids){try{KM.setPaintProperty(id,ids[id][0],ids[id][1])}catch(e){}}
+  F.daten.features.forEach(ft=>{const p=ft.properties;if(!p.label)return;const el=document.createElement('div');el.className='flabel';el.style.borderColor=p.farbe;el.innerHTML='<b style="background:'+p.farbe+'">'+p.nr+'</b>'+p.name;FMARK.push(new mapboxgl.Marker({element:el,anchor:'center'}).setLngLat(p.label).addTo(KM))})},F.verzoegerung||2500)}
+// 27.11.2026 Klickpunkte: "punkte": [{"ort": [lon, lat], "titel": "...", "bild": "...jpg", "quelle": "...", "station": 2}]
+// Ein Klick auf den Punkt zeigt Foto oder Film gross, ein Klick auf das Bild schliesst es. "station" = nur bei dieser Station.
+let MARK=[];
+function punkteZeigen(s){MARK.forEach(m=>m.remove());MARK=[];if(!KM||!s||!s.dataset.punkte)return;
+ JSON.parse(s.dataset.punkte).forEach((p,k)=>{if(p.station!=null&&p.station!==st)return;const el=document.createElement('button');el.className='kpunkt';el.type='button';el.dataset.k=k;el.title=p.titel||'';
+  MARK.push(new mapboxgl.Marker({element:el,anchor:'center'}).setLngLat(p.ort).addTo(KM))})}
+function kbox(s,k){const p=JSON.parse(s.dataset.punkte)[k],b=s.querySelector('.kbox');if(!b||!p)return;
+ b.innerHTML=(p.film?`<video src="${p.film}" autoplay muted loop playsinline></video>`:`<img src="${p.bild}" alt="">`)+`<div class="kbu">${p.titel||''}${p.quelle?`<span class="fq">${p.quelle}</span>`:''}</div>`;b.classList.add('sicht')}
+// 27.11.2026 Schieber auf der Karte: "schieber": {"links_titel": "1861", "rechts": {"titel": "2018", "kacheln": "...", "max_zoom": 18}, "quelle": "..."}
+// Links = Karte mit "ueberlagerung", rechts = zweite Karte (gleiche Kamera), Griff in der Mitte zum Ziehen.
+let K2=null,K2SYNC=null,SG=null,SGZ=0;
+function schieberWeg(){if(K2){try{KM.off('move',K2SYNC)}catch(e){}K2.remove();K2=null}document.querySelectorAll('.k2').forEach(e=>e.remove())}
+function schieber(s){const sc=s&&istKarte(s)&&s.dataset.schieber&&KM?JSON.parse(s.dataset.schieber):null;
+ if(!sc){schieberWeg();return}if(K2&&K2._folie===s)return;schieberWeg();
+ const platz=s.querySelector('.kartenplatz'),d=document.createElement('div');d.className='k2';platz.appendChild(d);s.style.setProperty('--x','50%');
+ K2=new mapboxgl.Map({container:d,style:KSTIL,projection:'globe',language:'de',interactive:false,fadeDuration:0,pixelRatio:Math.max(2,window.devicePixelRatio||1),center:KM.getCenter(),zoom:KM.getZoom(),pitch:KM.getPitch(),bearing:KM.getBearing()});K2._folie=s;
+ const R=sc.rechts||{};
+ K2.on('style.load',()=>{try{K2.addSource('dem',{type:'raster-dem',url:'mapbox://mapbox.mapbox-terrain-dem-v1',tileSize:512,maxzoom:14});K2.setTerrain({source:'dem',exaggeration:TERR});K2.setFog({});
+  ['showRoadsAndTransit','showRoadLabels','showPointOfInterestLabels','showTransitLabels','showPedestrianRoads','showAdminBoundaries'].forEach(k=>{try{K2.setConfigProperty('basemap',k,false)}catch(e){}});
+  if(JSON.parse(s.dataset.beschr||'{}').orte)try{K2.setConfigProperty('basemap','showPlaceLabels',false)}catch(e){}
+  if(R.kacheln){K2.addSource('ueb2',{type:'raster',tiles:[R.kacheln],tileSize:256,maxzoom:R.max_zoom||18});K2.addLayer({id:'ueb2',type:'raster',source:'ueb2',paint:{'raster-opacity':R.deckkraft||.92,'raster-fade-duration':0}})}}catch(e){console.log('schieber',e)}});
+ K2SYNC=()=>{if(K2)K2.jumpTo({center:KM.getCenter(),zoom:KM.getZoom(),pitch:KM.getPitch(),bearing:KM.getBearing()})};KM.on('move',K2SYNC);
+ setTimeout(()=>{if(K2&&K2._folie===s)schieberZeigen(s)},1800)}
+// Einmal kurz hin und her, damit man sieht, dass man ziehen kann
+function schieberZeigen(box){const t0=performance.now();function sch(t){if(SG)return;const x=Math.min(1,(t-t0)/2600);box.style.setProperty('--x',(50+16*Math.sin(x*Math.PI*2))+'%');if(x<1)requestAnimationFrame(sch)}requestAnimationFrame(sch)}
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.sgriff');if(!g)return;e.stopPropagation();e.preventDefault();SG=g;try{g.setPointerCapture(e.pointerId)}catch(err){}},true);
+document.addEventListener('pointermove',e=>{if(!SG)return;const box=SG.parentElement,r=(box.querySelector('.kartenplatz')||box).getBoundingClientRect();box.style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')},true);
+document.addEventListener('pointerup',e=>{if(SG){SG=null;SGZ=Date.now();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{const p=e.target.closest('.kpunkt'),b=e.target.closest('.kbox'),g=e.target.closest('.sgriff');
+ if(!p&&!b&&!g&&Date.now()-SGZ>400)return;e.stopPropagation();if(p)kbox(f[i],+p.dataset.k);else if(b)b.classList.remove('sicht')},true);
+// 29.11.2026: Steckbrief per Klick ein- und ausklappen
+document.addEventListener('click',e=>{const t=e.target.closest('.kartetext.steck');if(!t)return;e.stopPropagation();t.classList.toggle('zu')},true);
+addEventListener('resize',()=>{if(K2)K2.resize()});
+function karteBau(s){if(typeof mapboxgl==='undefined'||!mapboxgl.supported||!mapboxgl.supported())return;
+ KD=document.createElement('div');KD.className='karte';const v=document.createElement('div');v.id='kartevorrat';document.body.appendChild(v);v.appendChild(KD);
+ mapboxgl.accessToken=TOKEN;const o=stationen(s)[0];KSTIL=s.dataset.stil;
+ KM=new mapboxgl.Map({container:KD,style:KSTIL,projection:'globe',language:'de',interactive:false,maxTileCacheSize:3000,fadeDuration:0,pixelRatio:Math.max(2,window.devicePixelRatio||1),center:o.center,zoom:o.zoom,pitch:o.pitch||0,bearing:o.bearing||0});
+ KM.on('style.load',()=>{if(!KM.getSource('dem')){KM.addSource('dem',{type:'raster-dem',url:'mapbox://mapbox.mapbox-terrain-dem-v1',tileSize:512,maxzoom:14});KM.setTerrain({source:'dem',exaggeration:TERR})}
+ // Relief (15.11.2026): Bei eigenen Stilen ohne Gelände-Schattierung (z.B. Geologie-Style) Schummerung aus dem Höhenmodell, damit Berge sichtbar werden
+ if(!/mapbox\/standard/.test(KSTIL)&&!KM.getLayer('relief')){
+  KM.addLayer({id:'relief',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':0.6,'hillshade-shadow-color':'rgba(25,30,40,0.75)','hillshade-highlight-color':'rgba(255,255,255,0.3)','hillshade-accent-color':'rgba(0,0,0,0.15)','hillshade-illumination-direction':315}},KM.getLayer('sat')?'sat':undefined)}KM.setFog({});
+ // Standard-Stile: Strassen, Nummern und POI ausblenden, nur Ortsnamen und Gewässer bleiben (13.11.2026)
+ ['showRoadsAndTransit','showRoadLabels','showPointOfInterestLabels','showTransitLabels','showPedestrianRoads','showAdminBoundaries'].forEach(k=>{try{KM.setConfigProperty('basemap',k,false)}catch(e){}});ueberlagerung(f[i]);grenzenEbene();satEbene();flussEbene();linieEbene();flaechenEbene();beschriftung()});
+ KM.once('load',()=>{beschriftung();vorladen()})}
+// Vorladen (13.11.2026): Solange keine Kartenfolie gezeigt wird, springt die unsichtbare Karte alle Stationen ab.
+// Die Kacheln liegen danach im Zwischenspeicher, die Flüge im Unterricht laden nicht mehr nach.
+let abbruch=false;
+function warte(ms){return new Promise(r=>setTimeout(r,ms))}
+// Vorladen mit Zwischenhalten (15.11.2026): zwischen zwei Stationen auch die Mitte des Flugbogens, weiter herausgezoomt
+function vorladeListe(s){const L=[],S=stationen(s);S.forEach((o,k)=>{if(k>0){const a=S[k-1];L.push({center:[(a.center[0]+o.center[0])/2,(a.center[1]+o.center[1])/2],zoom:Math.max(1.5,Math.min(a.zoom,o.zoom)-3),pitch:0,bearing:0})}L.push(o)});return L}
+async function vorladen(){for(const s of f.filter(istKarte))for(const o of vorladeListe(s)){if(abbruch||istKarte(f[i]))return;
+ satEbene();if(KM.getLayer('sat'))KM.setPaintProperty('sat','raster-opacity-transition',{duration:0});if(KM.getLayer('sat'))KM.setPaintProperty('sat','raster-opacity',o.satellit?0.02:0);
+ KM.jumpTo({center:o.center,zoom:o.zoom,pitch:o.pitch||0,bearing:o.bearing||0});await Promise.race([new Promise(r=>KM.once('idle',r)),warte(15000)])}
+ if(KM.getLayer('sat'))KM.setPaintProperty('sat','raster-opacity',0);
+ if(abbruch||istKarte(f[i]))return;const o=stationen(f.find(istKarte))[0];KM.jumpTo({center:o.center,zoom:o.zoom,pitch:o.pitch||0,bearing:o.bearing||0});console.log('Karten vorgeladen')}
+function karteZeigen(s){if(!istKarte(s)){if(KM){KM.stop();schieberWeg();punkteZeigen(null)}if(s&&s.classList.contains('bvfolie'))setTimeout(()=>{if(f[i]===s)schieberZeigen(s.querySelector('.bv'))},900);return}abbruch=true;
+ const platz=s.querySelector('.kartenplatz');if(!KM){platz.textContent='Die Karte braucht Internet und WebGL.';return}
+ if(KD.parentNode!==platz)platz.appendChild(KD);KM.resize();
+ if(KSTIL!==s.dataset.stil){KSTIL=s.dataset.stil;KM.setStyle(KSTIL)}
+ ueberlagerung(s);beschriftung();linieSichtbar(s);schieber(s);karteFlug(s,true)}
+const RICHT=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
+function neu(el){el.style.animation='none';el.offsetHeight;el.style.animation=''}
+function zeig(n){i=Math.max(0,Math.min(f.length-1,n));f.forEach((s,k)=>s.classList.toggle('an',k===i));if(typeof malen==='function')malen();
+ const s=f[i];karteZeigen(s);const p=s.querySelector('.seite');if(p){const r=RICHT[Math.floor(Math.random()*8)],w=Math.random()*Math.PI*2;p.style.setProperty('--dx',r[0]*12+'px');p.style.setProperty('--dy',r[1]*10+'px');p.style.setProperty('--sx',(Math.cos(w)*5).toFixed(1)+'px');p.style.setProperty('--sy',(Math.sin(w)*3).toFixed(1)+'px');p.getAnimations().forEach(a=>{if(a.id==='raus')a.cancel()});neu(p)}const b=s.querySelector('.ks-blatt');if(b)neu(b);
+ document.getElementById('fort').style.width=((i+1)/f.length*100)+'%';document.querySelectorAll('video.film').forEach(v=>{if(s.contains(v)){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}else v.pause()})}
+function geh(n){if(busy)return;const ks=f[i];
+ if(istKarte(ks)&&KM){const N=stationen(ks).length;if(n===i+1&&st<N-1){X.clearRect(0,0,CB.width,CB.height);st++;karteFlug(ks);malen();return}if(n===i-1&&st>0){X.clearRect(0,0,CB.width,CB.height);st--;karteFlug(ks);malen();return}}
+ n=Math.max(0,Math.min(f.length-1,n));if(n===i)return;st=(n<i&&istKarte(f[n])&&KM)?stationen(f[n]).length-1:0;if(typeof X!=='undefined')X.clearRect(0,0,CB.width,CB.height);const cur=f[i];
+ const p=HOCH&&cur.querySelector('.seite');if(p){busy=true;const r=p.getBoundingClientRect();p.style.animation='none';const a=p.animate([{transform:'translateY(0)'},{transform:'translateY('+(-(r.bottom+30))+'px)'}],{duration:550,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'});a.id='raus';a.onfinish=()=>{busy=false;zeig(n)}}else zeig(n)}
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){geh(i+1);e.preventDefault()}
+ if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){geh(i-1);e.preventDefault()}
+ if(e.key==='r'){const b=f[i].querySelector('.ks-blatt');if(b)neu(b)}});
+
+// Stift: Apple Pencil schreibt immer, Finger und Maus blättern (ausser im Stift-Modus).
+// Tippen im linken Viertel = zurück, sonst weiter. Tasten: P Stift, Z rückgängig, C Folie löschen.
+document.addEventListener('click',e=>{const k=e.target.closest('.vergleichknopf');if(!k)return;e.stopPropagation();vergleich(k.closest('.folie'),!k.dataset.an)},true);
+// 16.11.2026: desynchronized = geringe Verzögerung (Chrome/Brave); tafel2 zeigt die vorhergesagte Strichspitze
+const C=document.getElementById('tafel'),X=C.getContext('2d',{desynchronized:true})||C.getContext('2d'),C2=document.getElementById('tafel2'),X2=C2.getContext('2d',{desynchronized:true})||C2.getContext('2d'),WZ=document.getElementById('werkzeug');
+// 16.11.2026 Werkzeuge: Stift, Leuchtmarker, Pfeil, Laserpointer, Radierer.
+// Nochmals auf das aktive Werkzeug tippen = Feld mit Dicke und Farbe. Stift oder Marker am Ende kurz still halten = gerade Linie.
+const FARBEN={rot:'#E5484D',orange:'#F76B15',gruen:'#30A46C',blau:'#0090FF',violett:'#8E4EC6',schwarz:'#1C1C1C'};
+const MARKER={gelb:'#FFDD33',gruen:'#5EE6A0',blau:'#6CC4FF',rosa:'#FF8AD0'};
+const DICKEN={fein:.55,mittel:1,dick:1.9};
+let modus=false,wz='stift',zug=null,penZeit=0,stiftFarbe=FARBEN.blau,markerFarbe=MARKER.gelb,DK={stift:'mittel',marker:'mittel'};
+try{const w=JSON.parse(localStorage.getItem('stiftwahl')||'null');if(w){if(Object.values(FARBEN).includes(w.s))stiftFarbe=w.s;if(Object.values(MARKER).includes(w.m))markerFarbe=w.m;if(w.d)Object.keys(DK).forEach(k=>{if(DICKEN[w.d[k]])DK[k]=w.d[k]})}}catch(e){}
+function wahlSpeichern(){try{localStorage.setItem('stiftwahl',JSON.stringify({s:stiftFarbe,m:markerFarbe,d:DK}))}catch(e){}}
+const SW=document.getElementById('stiftwahl'),REDO={};
+const KEY='tafel:'+document.title;let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+function speichern(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let CB={left:0,top:0,width:1,height:1};
+function rahmen(){const r=f[i].getBoundingClientRect();return{left:r.left-CB.left,top:r.top-CB.top,width:r.width,height:r.height}}
+function abs(q,r){return[r.left+q[0]*r.width,r.top+q[1]*r.height,q[2]*r.width]}
+function segment(z,a,b,r,x){x=x||X;const A=abs(a,r),B=abs(b,r);x.globalAlpha=z.a||1;x.strokeStyle=ton(z.c);x.lineWidth=B[2];
+ x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();x.globalAlpha=1}
+// Pfeil im Filzstift-Stil: folgt der Handbewegung, offene Spitze aus zwei Strichen, leicht durchscheinend
+function pfeil(z,r,x){const P=z.p.map(q=>abs(q,r)),n=P.length,T=P[n-1],w=Math.max(P[0][2],2);
+ x.strokeStyle=x.fillStyle=ton(z.c);x.lineCap=x.lineJoin='round';x.lineWidth=w;x.globalAlpha=.86;
+ let lang=0;for(let k=1;k<n;k++)lang+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);
+ if(n<2||lang<4){x.beginPath();x.arc(P[0][0],P[0][1],w/2,0,7);x.fill();x.globalAlpha=1;return}
+ x.beginPath();x.moveTo(P[0][0],P[0][1]);
+ for(let k=1;k<n-1;k++)x.quadraticCurveTo(P[k][0],P[k][1],(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2);
+ x.lineTo(T[0],T[1]);x.stroke();
+ const h=Math.min(lang*.6,Math.max(w*3.4,22)),ref=Math.min(h*.9,lang*.5);let Q=P[0],acc=0;
+ for(let k=n-1;k>0;k--){acc+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(acc>=ref){Q=P[k-1];break}}
+ const dx=T[0]-Q[0],dy=T[1]-Q[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,a=.6;
+ for(const sg of[-1,1]){const c=Math.cos(a),s=Math.sin(a)*sg,vx=-ux*c+uy*s,vy=-uy*c-ux*s;
+  x.beginPath();x.moveTo(T[0]+vx*h,T[1]+vy*h);x.lineTo(T[0],T[1]);x.stroke()}
+ x.globalAlpha=1}
+// Stift wie auf dem iPad: Strich als gefüllte, geglättete Form, Breite folgt dem Druck (Maus und Finger: Tempo)
+function freiUmriss(z,r,extra,fertig){const pts=(extra&&extra.length?z.p.concat(extra):z.p).map(q=>[r.left+q[0]*r.width,r.top+q[1]*r.height,q[2]]),cr=z.v===3;
+ return PF(pts,{size:z.s*r.width,thinning:cr?.45:(z.t||.6),smoothing:.62,streamline:.32,simulatePressure:!z.dr,start:{cap:true,taper:cr&&!z.gerade?3:0},end:{cap:true,taper:cr&&!z.gerade?5:0},last:!!fertig})}
+// Wachsmalstift: Form mit Körnung füllen. Die Körnung hängt am Bildschirm, nicht am Strich, wie Papierstruktur.
+const KORN={};
+function korn(x,c){const key=c+(x===X?'a':'b');if(KORN[key])return KORN[key];const n=128,cv=document.createElement('canvas');cv.width=cv.height=n;
+ const g=cv.getContext('2d'),d=g.createImageData(n,n),h=parseInt(c.slice(1),16),R=h>>16&255,G=h>>8&255,B=h&255;let sd=1234567;
+ const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,A=new Float32Array(n*n);for(let k=0;k<n*n;k++)A[k]=rnd();
+ for(let y=0;y<n;y++)for(let x0=0;x0<n;x0++){const k=y*n+x0,v=(A[k]*2+A[y*n+(x0+1)%n]+A[((y+1)%n)*n+x0])/4;
+  d.data[k*4]=R;d.data[k*4+1]=G;d.data[k*4+2]=B;d.data[k*4+3]=v<.3?0:v<.42?90:v<.55?180:240}
+ g.putImageData(d,0,0);return KORN[key]=x.createPattern(cv,'repeat')}
+function freiZeichnen(z,r,x,extra,fertig){const o=freiUmriss(z,r,extra,fertig),n=o.length;if(n<3)return;
+ x.globalAlpha=z.v===3?.92:1;x.fillStyle=z.v===3?korn(x,ton(z.c)):ton(z.c);x.beginPath();x.moveTo((o[0][0]+o[1][0])/2,(o[0][1]+o[1][1])/2);
+ for(let k=1;k<=n;k++){const a=o[k%n],b=o[(k+1)%n];x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}x.closePath();x.fill();x.globalAlpha=1}
+// Druck: Safari meldet zwischendurch 0, das wird übersprungen; dazu gleitender Mittelwert, damit die Breite ruhig bleibt
+let PRS=null;
+function roh(e,fr,vorschau){const r=fr||f[i].getBoundingClientRect();let pr=.5;
+ if(e.pointerType==='pen'){const roh0=e.pressure>0?e.pressure:(PRS==null?.5:PRS);pr=PRS==null?roh0:PRS+(roh0-PRS)*.3;if(!vorschau)PRS=pr}
+ return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,pr]}
+function strich(z,r){const p=z.p;if(z.pf){pfeil(z,r,X);return}if(z.v){freiZeichnen(z,r,X,null,true);return}if(p.length===1){segment(z,p[0],p[0],r);return}
+ if(z.m){X.globalAlpha=z.a;X.strokeStyle=ton(z.c);X.lineWidth=abs(p[0],r)[2];X.lineCap=X.lineJoin='round';X.beginPath();
+  p.forEach((q,k)=>{const A=abs(q,r);k?X.lineTo(A[0],A[1]):X.moveTo(A[0],A[1])});X.stroke();X.globalAlpha=1;return}
+ for(let k=1;k<p.length;k++)segment(z,p[k-1],p[k],r)}
+// Auf dunklen Folien: Schwarz wird Weiss, Graublau und Grün werden heller
+function ton(c){return f[i].classList.contains('dunkel')?({'#1C1C1C':'#FFFFFF','#2B2727':'#FFFFFF','#4A6488':'#9DB4E0','#3A8F5C':'#7FD6A0','#8E4EC6':'#B98AE8'}[c]||c):c}
+// Stiftleiste unten (wie iPadOS): Stifte zeigen die aktuelle Farbe, rechts das Farbraster des aktiven Werkzeugs
+let altDunkel=null;
+function knoepfe(){WZ.style.setProperty('--f',stiftFarbe===FARBEN.schwarz?'#FAF7F2':stiftFarbe);WZ.style.setProperty('--m',markerFarbe);
+ WZ.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('an',b.dataset.w===wz))}
+function malen(){X.clearRect(0,0,CB.width,CB.height);const d=f[i].classList.contains('dunkel');WZ.classList.toggle('dunkel',d);if(d!==altDunkel){altDunkel=d;knoepfe()}
+ f[i].classList.toggle('beschrieben',!!(S[K()]||[]).length);const r=rahmen();(S[K()]||[]).forEach(z=>strich(z,r))}
+function groesse(){const d=devicePixelRatio||1;CB=C.getBoundingClientRect();C.width=C2.width=Math.round(CB.width*d);C.height=C2.height=Math.round(CB.height*d);
+ X.setTransform(C.width/CB.width,0,0,C.height/CB.height,0,0);X2.setTransform(C.width/CB.width,0,0,C.height/CB.height,0,0);malen()}
+// 16.11.2026 Tempo: Rahmen nur einmal pro Strich messen, gezeichnet wird einmal pro Bildschirmbild (rAF)
+let FR=null,ZR=null,raf=0,VOR=[],haltT=0,haltP=null;
+function vorLeeren(){X2.clearRect(0,0,CB.width,CB.height)}
+function breite(pr){const d=DICKEN[DK[wz]]||1;return wz==='marker'?.016*d:wz==='pfeil'?.0062*d:(.0012+.0032*pr)*d}
+function punkt(e,fr){const r=fr||f[i].getBoundingClientRect(),pr=e.pointerType==='pen'?(e.pressure||.5):.5;
+ return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,breite(pr)]}
+function dSeg(a,b,q){const ax=a[0],ay=a[1]*.5625,dx=b[0]-ax,dy=b[1]*.5625-ay,qx=q[0],qy=q[1]*.5625,l=dx*dx+dy*dy;
+ let t=l?((qx-ax)*dx+(qy-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(qx-ax-t*dx,qy-ay-t*dy)}
+function getroffen(z,q){const p=z.p;if(p.length===1)return dSeg(p[0],p[0],q)<.014;for(let k=1;k<p.length;k++)if(dSeg(p[k-1],p[k],q)<.014)return true;return false}
+function radieren(q){const vor=(S[K()]||[]).length;S[K()]=(S[K()]||[]).filter(z=>!getroffen(z,q));if(S[K()].length!==vor)malen()}
+// Gerade Linie: Stift am Ende eines ungefähr geraden Strichs gut eine halbe Sekunde still halten
+function halten(q){if(!zug||zug.gerade||!zug.p)return;if(haltP&&Math.hypot(q[0]-haltP[0],(q[1]-haltP[1])*.5625)<.005)return;
+ haltP=q;clearTimeout(haltT);haltT=setTimeout(begradigen,550)}
+function begradigen(){const z=zug;if(!z||!z.p||z.gerade||z.p.length<4)return;const r=ZR,a=abs(z.p[0],r),b=abs(z.p[z.p.length-1],r),L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ if(L<40)return;let dev=0;for(const q of z.p){const P=abs(q,r);dev=Math.max(dev,Math.abs((b[0]-a[0])*(a[1]-P[1])-(a[0]-P[0])*(b[1]-a[1]))/L)}
+ if(dev>Math.max(14,L*.12))return;const w=z.v?z.s*.8:z.p.reduce((s,q)=>s+q[2],0)/z.p.length,e=z.p[z.p.length-1];
+ if(z.v===3){z.p=[[z.p[0][0],z.p[0][1],.6],[e[0],e[1],.6]];z.dr=1;z.gerade=1;z.g=2;VOR=[];vorLeeren();malen();return}delete z.v;
+ z.p=[[z.p[0][0],z.p[0][1],w],[e[0],e[1],w]];z.gerade=1;z.g=2;VOR=[];vorLeeren();malen()}
+// Laserpointer: leuchtende Spur, verblasst nach 0.7 s, wird nicht gespeichert
+let LZ=[],LP=null,lraf=0;const LDAUER=700;
+function laserPunkt(ev,neu){LP={x:ev.clientX-CB.left,y:ev.clientY-CB.top,t:performance.now(),neu:neu?1:0};LZ.push(LP);if(!lraf)lraf=requestAnimationFrame(laserLoop)}
+function laserLoop(){lraf=0;const t=performance.now(),aktiv=!!(zug&&zug.laser);LZ=LZ.filter(p=>t-p.t<LDAUER);
+ X2.clearRect(0,0,CB.width,CB.height);X2.lineCap=X2.lineJoin='round';
+ for(let k=1;k<LZ.length;k++){const a=LZ[k-1],b=LZ[k];if(b.neu)continue;const al=Math.max(0,1-(t-b.t)/LDAUER);
+  X2.beginPath();X2.moveTo(a.x,a.y);X2.lineTo(b.x,b.y);X2.globalAlpha=al*.28;X2.strokeStyle='#ff2020';X2.lineWidth=16;X2.stroke();
+  X2.globalAlpha=al;X2.strokeStyle='#ff4a4a';X2.lineWidth=5;X2.stroke()}
+ X2.globalAlpha=1;if(aktiv&&LP){X2.beginPath();X2.arc(LP.x,LP.y,7,0,7);X2.fillStyle='#ff2a2a';X2.shadowColor='rgba(255,40,40,.85)';X2.shadowBlur=16;X2.fill();X2.shadowBlur=0}
+ if(LZ.length||aktiv)lraf=requestAnimationFrame(laserLoop)}
+document.addEventListener('pointerdown',e=>{
+ if(SW.classList.contains('offen')&&!e.target.closest('#stiftwahl,#werkzeug,#palette')){wahlZu();penZeit=Date.now();e.preventDefault();return}
+ if(e.target.closest('#werkzeug,#stiftwahl,#palette,a,.vergleichknopf,.sgriff,.kpunkt,.kbox,.kartetext.steck')||busy)return;
+ const pen=e.pointerType==='pen';if(!pen&&!modus)return;e.preventDefault();if(pen)penZeit=Date.now();
+ if(wz==='laser'){zug={laser:1};laserPunkt(e,1);return}
+ if(KM&&istKarte(f[i]))KM.stop();
+ FR=f[i].getBoundingClientRect();ZR=rahmen();f[i].classList.add('beschrieben');
+ const q=punkt(e,FR);if(wz==='radierer'){zug={rad:1};radieren(q);return}
+ if(wz==='pfeil'){zug={c:stiftFarbe,pf:1,p:[q],g:1};(S[K()]=S[K()]||[]).push(zug);REDO[K()]=[];haltP=q;clearTimeout(haltT);haltT=setTimeout(begradigen,550);return}
+ const mk=wz==='marker';zug=mk?{c:markerFarbe,a:.38,m:1,p:[q],g:1}:wz==='crayon'?{c:stiftFarbe,v:3,s:.0085*(DICKEN[DK.crayon]||1),dr:pen?1:0,p:[roh(e,FR)],g:1}:{c:stiftFarbe,v:2,t:.42,s:.0038*(DICKEN[DK.stift]||1),dr:pen?1:0,p:[(PRS=null,roh(e,FR))],g:1};(S[K()]=S[K()]||[]).push(zug);REDO[K()]=[];
+ haltP=q;clearTimeout(haltT);haltT=setTimeout(begradigen,550);
+ if(zug.v){if(!raf)raf=requestAnimationFrame(zeichne)}else if(!zug.m)segment(zug,q,q,ZR)},{passive:false});
+function zeichne(){raf=0;const z=zug;vorLeeren();if(!z||z.rad||z.laser)return;if(z.m||z.pf||z.gerade){malen();return}
+ if(z.v){freiZeichnen(z,ZR,X2,VOR,false);return}
+ for(let k=Math.max(1,z.g);k<z.p.length;k++)segment(z,z.p[k-1],z.p[k],ZR);z.g=z.p.length;
+ let v=z.p[z.p.length-1];VOR.forEach(q=>{segment(z,v,q,ZR,X2);v=q})}
+document.addEventListener('pointermove',e=>{if(!zug)return;e.preventDefault();
+ const c=e.getCoalescedEvents?e.getCoalescedEvents():[],evs=c.length?c:[e];
+ if(zug.laser){evs.forEach(ev=>laserPunkt(ev,0));return}
+ if(zug.rad){evs.forEach(ev=>radieren(punkt(ev,FR)));return}
+ if(zug.gerade){const q=zug.v?roh(evs[evs.length-1],FR):punkt(evs[evs.length-1],FR);q[2]=zug.p[0][2];zug.p[1]=q;if(!raf)raf=requestAnimationFrame(zeichne);return}
+ evs.forEach(ev=>zug.p.push(zug.v?roh(ev,FR):punkt(ev,FR)));halten(zug.p[zug.p.length-1]);
+ VOR=[];if(!zug.m&&!zug.pf&&e.getPredictedEvents){try{VOR=e.getPredictedEvents().slice(-2).map(ev=>zug.v?roh(ev,FR,1):punkt(ev,FR))}catch(err){}}
+ if(!raf)raf=requestAnimationFrame(zeichne)},{passive:false});
+function ende(e){if(e.pointerType==='pen')penZeit=Date.now();clearTimeout(haltT);haltP=null;if(!zug)return;const z=zug;
+ if(z.laser){zug=null;if(!lraf)lraf=requestAnimationFrame(laserLoop);return}
+ VOR=[];if(raf){cancelAnimationFrame(raf);zeichne()}vorLeeren();zug=null;if(z.v)freiZeichnen(z,ZR,X,null,true);
+ if(z.pf&&!z.p.some(q=>Math.hypot(q[0]-z.p[0][0],(q[1]-z.p[0][1])*.5625)>.008)){S[K()].pop();malen()}
+ speichern()}
+// iPad: Touch-Standardverhalten des Pencils (Handschrift/Scribble, Lupe, Scrollen) unterdrücken, sonst kommt die Tinte verzögert
+function stiftTouch(e){const t=e.touches[0]||e.changedTouches[0];if(!t)return;
+ if(e.type==='touchstart'&&e.target.closest&&e.target.closest('#werkzeug,#stiftwahl,#palette,a,button,.vergleichknopf,.kartenauftrag'))return;
+ if(t.touchType==='stylus'||modus)e.preventDefault()}
+document.addEventListener('touchstart',stiftTouch,{passive:false});document.addEventListener('touchmove',stiftTouch,{passive:false});
+document.addEventListener('pointerup',ende);document.addEventListener('pointercancel',ende);
+function stiftModus(an){modus=an;WZ.querySelector('[data-a=stift]').classList.toggle('an',an);WZ.classList.toggle('aktiv',an)}
+// Feld für die Dicke (über dem aktiven Werkzeug) und Menü «…»
+function wahlZu(){SW.classList.remove('offen');SW.innerHTML='';WZ.classList.remove('offen')}
+// iPad hat kein Hover: nach dem Antippen bleibt die Leiste kurz voll sichtbar
+let nahT=0;WZ.addEventListener('pointerdown',()=>{WZ.classList.add('nah');clearTimeout(nahT);nahT=setTimeout(()=>WZ.classList.remove('nah'),3500)});
+function ueber(btn){SW.classList.add('offen');WZ.classList.add('offen');const r=btn.getBoundingClientRect(),sw=SW.offsetWidth;
+ SW.style.left=Math.max(8,Math.min(innerWidth-sw-8,r.left+r.width/2-sw/2))+'px';SW.style.top=(WZ.getBoundingClientRect().bottom+8)+'px'}
+function wahlOeffnen(w,btn){const mk=w==='marker',fa=mk?MARKER:FARBEN,akt=mk?markerFarbe:stiftFarbe,gr={fein:5,mittel:9,dick:15};
+ let h='<div>'+Object.keys(DICKEN).map(d=>'<button data-d="'+d+'" class="'+(DK[w]===d?'an':'')+'" title="'+d+'"><i style="width:'+(mk?gr[d]+3:gr[d])+'px;height:'+(mk?18:gr[d])+'px;border-radius:'+(mk?'3px':'50%')+';background:'+(mk?markerFarbe:'#FAF7F2')+'"></i></button>').join('')+'</div>';
+ h+='<div>'+Object.entries(fa).map(([n,c])=>'<button data-c="'+c+'" class="farbe'+(c===akt?' an':'')+'" title="'+n+'"><span style="background:'+c+'"></span></button>').join('')+'</div>';
+ SW.innerHTML=h;SW.dataset.w=w;ueber(btn)}
+function menuOeffnen(btn){SW.innerHTML='<div class="menu"><button data-m="folie">Folie leeren</button><button data-m="alle">Alle Notizen löschen</button></div>';SW.dataset.w='';ueber(btn)}
+SW.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const w=SW.dataset.w;
+ if(b.dataset.d){DK[w]=b.dataset.d;wahlSpeichern()}
+ if(b.dataset.c){if(w==='marker')markerFarbe=b.dataset.c;else stiftFarbe=b.dataset.c;wahlSpeichern()}
+ if(b.dataset.m==='folie')loeschen();if(b.dataset.m==='alle'){wahlZu();alleLoeschen();return}
+ knoepfe();wahlZu()});
+function werkzeug(w,btn){if(wz===w&&btn&&w in DK){if(SW.classList.contains('offen')&&SW.dataset.w===w)wahlZu();else wahlOeffnen(w,btn);return}
+ wz=w;wahlZu();knoepfe()}
+function rueckgaengig(){const L=S[K()]||[];if(L.length){(REDO[K()]=REDO[K()]||[]).push(L.pop());speichern();malen()}}
+function wiederholen(){const R=REDO[K()]||[];if(R.length){(S[K()]=S[K()]||[]).push(R.pop());speichern();malen()}}
+function loeschen(){if((S[K()]||[]).length){S[K()]=[];REDO[K()]=[];speichern();malen()}}
+function alleLoeschen(){if(!Object.values(S).some(z=>z&&z.length))return;
+ if(!confirm('Notizen auf allen Folien löschen?'))return;S={};speichern();malen()}
+const DE=document.documentElement,VB=DE.requestFullscreen||DE.webkitRequestFullscreen;
+function imVollbild(){return document.fullscreenElement||document.webkitFullscreenElement}
+function vollbild(){try{if(imVollbild()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(VB){const r=VB.call(DE);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+if(!VB||navigator.standalone)WZ.querySelector('[data-a=vollbild]').style.display='none';
+// Übersicht gibt es nur auf der Website (GitHub Pages), nicht lokal oder im Claude-Artifact
+if(!/github\.io$/.test(location.hostname))WZ.querySelectorAll('[data-a=home],.heim').forEach(b=>b.style.display='none');
+WZ.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(b.dataset.w){werkzeug(b.dataset.w,b);return}
+ const menuOffen=SW.classList.contains('offen')&&!SW.dataset.w;wahlZu();
+ if(a==='stift')stiftModus(!modus);
+ else if(a==='rueck')rueckgaengig();
+ else if(a==='vor')wiederholen();
+ else if(a==='mehr'){if(!menuOffen)menuOeffnen(b)}
+ else if(a==='home')location.href='./';
+ else if(a==='vollbild')vollbild();
+ else if(a==='zurueck')geh(i-1);
+ else if(a==='weiter')geh(i+1)});
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ if(k==='p')stiftModus(!modus);if(k==='z')rueckgaengig();if(k==='c')loeschen();if(k==='f')vollbild();
+ if(k==='l')werkzeug(wz==='laser'?'stift':'laser');if(k==='escape')wahlZu()});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(groesse,120)));
+document.addEventListener('click',e=>{if(e.target.closest('a,#werkzeug,#stiftwahl,#palette'))return;
+ if(modus||Date.now()-penZeit<700)return;geh(e.clientX<innerWidth*.25?i-1:i+1)});
+addEventListener('resize',groesse);if(window.visualViewport)visualViewport.addEventListener('resize',groesse);
+if(window.ResizeObserver)new ResizeObserver(groesse).observe(C);
+{const k0=f.find(istKarte);if(k0)karteBau(k0)}
+groesse();zeig(0);
+</script></body></html>

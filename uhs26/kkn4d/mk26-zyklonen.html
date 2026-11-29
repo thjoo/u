@@ -499,4 +499,28 @@ addEventListener('resize',groesse);if(window.visualViewport)visualViewport.addEv
 if(window.ResizeObserver)new ResizeObserver(groesse).observe(C);
 {const k0=f.find(istKarte);if(k0)karteBau(k0)}
 groesse();zeig(0);
-</script></body></html>
+</script><style>#wechsel{position:fixed;top:10px;left:10px;z-index:40}
+#wechsel>button{appearance:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:48px;height:44px;
+ border-radius:16px;color:#FAF7F2;background:rgba(32,29,29,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+ box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);opacity:.42;transition:opacity .25s}
+#wechsel>button:hover,#wechsel.nah>button,#wechsel.offen>button{opacity:1}
+#wechsel .weg{display:none;position:fixed;inset:0}
+#wechsel.offen .weg{display:block}
+#wechsel nav{display:none;position:absolute;top:52px;left:0;width:min(380px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow-y:auto;
+ -webkit-overflow-scrolling:touch;touch-action:pan-y;padding:6px;border-radius:14px;background:rgba(32,29,29,.86);
+ -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
+#wechsel.offen nav{display:block}
+#wechsel nav a{display:flex;align-items:baseline;gap:12px;padding:9px 10px;border-radius:9px;color:#FAF7F2;text-decoration:none;
+ font:500 15px/1.3 'Open Sans',-apple-system,sans-serif;-webkit-touch-callout:none}
+#wechsel nav a:hover{background:rgba(250,247,242,.08)}
+#wechsel nav a.hier{background:rgba(250,247,242,.18);font-weight:700}
+#wechsel nav a span{flex:1}
+#wechsel nav a small{font-size:13px;opacity:.65;white-space:nowrap}</style><div id="wechsel"><div class="weg"></div><button title="Lektionen der Klasse" aria-label="Lektionen der Klasse"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><nav><a href="mk18-monsun-4.html"><span>MK18 Monsun in Indien</span><small>Mo 16.11.</small></a><a href="mk19-jetstream-5.html"><span>MK19 Jetstream und Westwinddrift</span><small>Mi 18.11.</small></a><a href="mk20-ozean.html"><span>MK20 Der Ozean als Wärmespeicher und Förderband</span><small>Mo 23.11.</small></a><a href="mk21-kopplung.html"><span>MK21 Ozean und Atmosphäre sind gekoppelt</span><small>Mi 25.11.</small></a><a href="mk23-klimazonen.html"><span>MK23 Die Maschine produziert die Klimazonen</span><small>Mo 30.11.</small></a><a href="mk24-vegetationszonen-1.html"><span>MK24 Vegetationszonen, Teil 1</span><small>Mi 2.12.</small></a><a href="mk25-vegetationszonen-2.html"><span>MK25 Vegetationszonen, Teil 2</span><small>Mo 7.12.</small></a><a href="mk26-zyklonen.html" class="hier" aria-current="page"><span>MK26 Zyklone und Fronten</span><small>Mi 9.12.</small></a></nav></div><script>(function(){var W=document.getElementById('wechsel');if(!W)return;
+if(!/github\.io$/.test(location.hostname)){W.remove();return}
+['pointerdown','pointerup','pointermove','pointercancel','touchstart','touchmove','touchend','mousedown','mouseup','click'].forEach(function(t){W.addEventListener(t,function(e){e.stopPropagation()})});
+var B=W.querySelector('button'),T=0;
+function zu(){W.classList.remove('offen')}
+B.addEventListener('click',function(){W.classList.toggle('offen');var h=W.querySelector('a.hier');if(h&&W.classList.contains('offen'))h.scrollIntoView({block:'nearest'})});
+B.addEventListener('pointerdown',function(){W.classList.add('nah');clearTimeout(T);T=setTimeout(function(){W.classList.remove('nah')},3500)});
+W.querySelector('.weg').addEventListener('click',zu);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&W.classList.contains('offen')){zu();e.stopPropagation()}},true)})();</script></body></html>

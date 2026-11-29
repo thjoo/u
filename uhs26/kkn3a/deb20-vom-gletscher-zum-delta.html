@@ -317,6 +317,9 @@ function karteFlug(s,springen){const o=stationen(s)[st];if(!KM)return;KM.stop();
  if(o.profil){const A=o.profil.linie[0],Bp=o.profil.linie[1],r=Math.PI/180,az=Math.atan2(Math.sin((Bp[0]-A[0])*r)*Math.cos(Bp[1]*r),Math.cos(A[1]*r)*Math.sin(Bp[1]*r)-Math.sin(A[1]*r)*Math.cos(Bp[1]*r)*Math.cos((Bp[0]-A[0])*r))/r;
   const H=KD.clientHeight||600,pad={top:H*.08,bottom:H*.40,left:KD.clientWidth*.08,right:KD.clientWidth*.08},br=az-90,pt=o.pitch!=null?Math.min(o.pitch,50):40;
   try{const c=KM.cameraForBounds([[Math.min(A[0],Bp[0]),Math.min(A[1],Bp[1])],[Math.max(A[0],Bp[0]),Math.max(A[1],Bp[1])]],{padding:pad,bearing:br,pitch:pt});if(c)ziel={center:c.center,zoom:c.zoom,pitch:pt,bearing:br,padding:{top:0,bottom:0,left:0,right:0}}}catch(e){}}
+ // 29.11.2026: breites Längsprofil unten: Ziel im Bild nach oben schieben (Kamera rückt näher), damit der Fluss nicht hinter dem Profil liegt
+ if(s.dataset.lprofil&&!o.profil){const LP=JSON.parse(s.dataset.lprofil);if(LP.breit&&st>=(LP.ab||0)){const Hk=KD.clientHeight||600,r=Math.PI/180,c0=Array.isArray(ziel.center)?ziel.center:[ziel.center.lng,ziel.center.lat],lat=c0[1],mpp=40075016.7*Math.cos(lat*r)/(512*Math.pow(2,ziel.zoom)),pt=Math.min(ziel.pitch||0,70),d=Hk*(LP.schub||0.17)*mpp/Math.max(.35,Math.cos(pt*r)),b=(ziel.bearing||0)*r;
+  ziel=Object.assign({},ziel,{center:[c0[0]-d*Math.sin(b)/(111320*Math.cos(lat*r)),c0[1]-d*Math.cos(b)/111320]})}}
  // 16.11.2026: "schwenken": {"grad": 8, "dauer": 120000} dreht nach der Ankunft gaaanz langsam weiter (linear, stoppt beim Weiterschalten)
  const drehen=()=>{if(o.profil||FLUG!==nr||!istKarte(f[i]))return;if(o.drehen)KM.easeTo({bearing:KM.getBearing()+90,duration:30000,easing:t=>t,essential:true});
   else if(o.schwenken){const w=o.schwenken===true?{}:o.schwenken;KM.easeTo({bearing:KM.getBearing()+(w.grad||8),duration:w.dauer||120000,easing:t=>t,essential:true})}};
@@ -362,14 +365,14 @@ function linieAnim(ziel,ms,nr){const von=LIP,t0=performance.now();if(von===ziel)
 function linieSichtbar(s){['linie','linie-rand','linie-glow'].forEach(id=>{try{if(KM&&KM.getLayer(id))KM.setLayoutProperty(id,'visibility',s&&s.dataset.linie?'visible':'none')}catch(e){}})}
 // 29.11.2026 Längsprofil: "laengsprofil": {"datei": "...json mit km und h", "zonen": [{"name","von","bis","farbe","see"}], "ab": 1}
 // Der Punkt sitzt beim Anteil LIP der mitgezeichneten Linie (gleiche Linie wie das Profil). Klick klappt das Profil ein.
-function lpBauen(s){const el=s&&s.querySelector('.lprofil');if(!el||!s.dataset.lprofil||el.dataset.ok)return el;el.dataset.ok=1;const P=JSON.parse(s.dataset.lprofil),W=P.breit?1800:1000,H=P.breit?300:330,ml=62,mr=16,mt=16,mb=40,km=P.km,kmax=km[km.length-1],hm=P.hmax,X=k=>ml+(W-ml-mr)*k/kmax,Y=h=>mt+(H-mt-mb)*(1-h/hm),e=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function lpBauen(s){const el=s&&s.querySelector('.lprofil');if(!el||!s.dataset.lprofil||el.dataset.ok)return el;el.dataset.ok=1;const P=JSON.parse(s.dataset.lprofil),W=P.breit?1800:1000,H=P.breit?210:330,ml=62,mr=16,mt=16,mb=40,km=P.km,kmax=km[km.length-1],hm=P.hmax,X=k=>ml+(W-ml-mr)*k/kmax,Y=h=>mt+(H-mt-mb)*(1-h/hm),e=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  let g='';P.zonen.forEach(z=>{g+='<rect x="'+X(z.von)+'" y="'+mt+'" width="'+Math.max(1,X(z.bis)-X(z.von))+'" height="'+(H-mt-mb)+'" fill="'+z.farbe+'" opacity="'+(z.see?.55:.3)+'"/>'});
  for(let h=0;h<=hm;h+=500)g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(h)+'" y2="'+Y(h)+'" stroke="#2B2727" stroke-opacity=".15"/><text x="'+(ml-8)+'" y="'+(Y(h)+6)+'" text-anchor="end" class="ax">'+h+'</text>';
  for(let k=0;k<=kmax-80;k+=100)g+='<text x="'+X(k)+'" y="'+(H-mb+24)+'" text-anchor="middle" class="ax">'+k+'</text>';
  g+='<text x="'+(W-mr)+'" y="'+(H-4)+'" text-anchor="end" class="ax">km ab Gletscher</text><text x="'+(ml-8)+'" y="'+(mt-2)+'" text-anchor="end" class="ax" dy="-2">m</text>';
  const pts=km.map((k,i)=>X(k).toFixed(1)+','+Y(P.h[i]).toFixed(1)).join(' ');
  g+='<polygon points="'+X(0)+','+Y(0)+' '+pts+' '+X(kmax)+','+Y(0)+'" fill="#2B2727" opacity=".14"/><polyline points="'+pts+'" fill="none" stroke="#1a6aa0" stroke-width="3" stroke-linejoin="round"/>';
- P.zonen.forEach(z=>{const w=X(z.bis)-X(z.von);if(z.see){g+='<text x="'+(X(z.von)+w/2)+'" y="'+(Y(0)-12)+'" text-anchor="middle" class="zl see">'+e(z.name)+'</text>';return}
+ P.zonen.forEach(z=>{const w=X(z.bis)-X(z.von);if(z.see){g+='<text x="'+(X(z.von)+w/2)+'" y="'+(mt+58)+'" text-anchor="middle" class="zl see">'+e(z.name)+'</text>';return}
   if(w<110&&z.bis>kmax*.8)g+='<line x1="'+X(z.von)+'" x2="'+(X(z.von)-26)+'" y1="'+(mt+70)+'" y2="'+(mt+70)+'" stroke="#2B2727" stroke-width="1.5"/><text x="'+(X(z.von)-30)+'" y="'+(mt+77)+'" text-anchor="end" class="zl">'+e(z.name)+'</text>';
   else if(w<110)g+='<line x1="'+X(z.bis)+'" x2="'+(X(z.bis)+26)+'" y1="'+(mt+70)+'" y2="'+(mt+70)+'" stroke="#2B2727" stroke-width="1.5"/><text x="'+(X(z.bis)+30)+'" y="'+(mt+77)+'" class="zl">'+e(z.name)+'</text>';
   else g+='<text x="'+(X(z.von)+w/2)+'" y="'+(mt+28)+'" text-anchor="middle" class="zl">'+e(z.name)+'</text>'});

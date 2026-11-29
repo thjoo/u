@@ -333,8 +333,11 @@ function flussEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return
  const s=f.find(x=>istKarte(x)&&x.dataset.fluss);if(!s||KM.getLayer('fluss'))return;const fl=JSON.parse(s.dataset.fluss);
  if(!KM.getSource('flussquelle'))KM.addSource('flussquelle',{type:'geojson',data:fl.daten});
  const slot=/mapbox\/standard/.test(KSTIL)?{slot:'middle'}:{},w=(a,b)=>['interpolate',['linear'],['zoom'],7,a,14,b];
- KM.addLayer(Object.assign({id:'fluss-rand',type:'line',source:'flussquelle',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#0b2a4a','line-width':w(3,9),'line-opacity':.5}},slot));
- KM.addLayer(Object.assign({id:'fluss',type:'line',source:'flussquelle',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':fl.farbe||'#5EC8FF','line-width':w(1.6,5)}},slot))}
+ const lay={'line-join':'round','line-cap':'round'},fb=fl.farbe||'#5EC8FF';
+ // 29.11.2026: feine Leuchtlinie (Lichthof, Rand, heller Kern), Entscheid Thierry
+ KM.addLayer(Object.assign({id:'fluss-glow',type:'line',source:'flussquelle',layout:lay,paint:{'line-color':fb,'line-width':w(5,13),'line-blur':w(3,7),'line-opacity':.4}},slot));
+ KM.addLayer(Object.assign({id:'fluss-rand',type:'line',source:'flussquelle',layout:lay,paint:{'line-color':fb,'line-width':w(1.6,3.4),'line-blur':.6,'line-opacity':.7}},slot));
+ KM.addLayer(Object.assign({id:'fluss',type:'line',source:'flussquelle',layout:lay,paint:{'line-color':'#EAFBFF','line-width':w(.6,1.3),'line-opacity':.95}},slot))}
 // 27.11.2026 Linie, die sich mitzeichnet: "linie": {"datei": "...geojson"} (eine LineString in Fliessrichtung),
 // pro Station "linie_bis": 0.4 = bis hier ist die Linie gezeichnet (Anteil der Länge). Gezeichnet wird während des Flugs.
 let LIP=0;
@@ -345,9 +348,9 @@ function linieEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return
  const mitUeb=!!JSON.parse(s.dataset.ueb||'{}').kacheln,slot=/mapbox\/standard/.test(KSTIL)&&!mitUeb?{slot:'middle'}:{},b=L.breite||1,w=(a,c)=>['interpolate',['linear'],['zoom'],3,a*b,14,c*b],t=[Math.min(LIP,.99999),1];
  const lay={'line-join':'round','line-cap':'round'},fb=L.farbe||'#5EC8FF';
  // 29.11.2026 Linienstile: glow = weicher Lichthof, heller Kern; klar = weisser Rand; sonst dunkler Rand wie bisher
- if(L.stil==='glow'){KM.addLayer(Object.assign({id:'linie-glow',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(10,28),'line-blur':w(6,16),'line-opacity':.45,'line-trim-offset':t}},slot));
-  KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(3,7),'line-blur':1,'line-opacity':.75,'line-trim-offset':t}},slot));
-  KM.addLayer(Object.assign({id:'linie',type:'line',source:'linieq',layout:lay,paint:{'line-color':'#EAFBFF','line-width':w(1,2.4),'line-opacity':.95,'line-trim-offset':t}},slot));return}
+ if(L.stil==='glow'){KM.addLayer(Object.assign({id:'linie-glow',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(5,13),'line-blur':w(3,7),'line-opacity':.4,'line-trim-offset':t}},slot));
+  KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(1.6,3.4),'line-blur':.6,'line-opacity':.7,'line-trim-offset':t}},slot));
+  KM.addLayer(Object.assign({id:'linie',type:'line',source:'linieq',layout:lay,paint:{'line-color':'#EAFBFF','line-width':w(.6,1.3),'line-opacity':.95,'line-trim-offset':t}},slot));return}
  if(L.stil==='klar'){KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':'#ffffff','line-width':w(4,10),'line-opacity':.85,'line-trim-offset':t}},slot));
   KM.addLayer(Object.assign({id:'linie',type:'line',source:'linieq',layout:lay,paint:{'line-color':fb,'line-width':w(2,5),'line-trim-offset':t}},slot));return}
  KM.addLayer(Object.assign({id:'linie-rand',type:'line',source:'linieq',layout:lay,paint:{'line-color':L.rand||'#0b2a4a','line-width':w(3.5,9),'line-opacity':.55,'line-trim-offset':t}},slot));

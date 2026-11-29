@@ -131,6 +131,8 @@ html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-to
 #kartevorrat .karte{position:absolute;inset:0}
 .kartetext{position:absolute;left:4cqw;bottom:calc(var(--bar) + 5cqh);max-width:40cqw;padding:2.2cqh 2.6cqh;background:rgba(250,247,242,.94);color:var(--ink);font-weight:600;font-size:3cqh;line-height:1.4;opacity:0;transform:translateY(1.5cqh);transition:opacity .6s ease,transform .6s ease;z-index:4;pointer-events:none}
 .kartetext.sicht{opacity:1;transform:none;transition-delay:.4s}
+/* 29.11.2026: Steckbrief pro Station */
+.kartetext.steck{max-width:38cqw;font-weight:400;font-size:2.1cqh;line-height:1.38}.kartetext.steck .st{font-family:'Montserrat',sans-serif;font-weight:700;font-size:2.8cqh;margin-bottom:1.1cqh}.kartetext.steck .sz{display:grid;grid-template-columns:11cqw 1fr;gap:1.2cqw;margin:0 0 .7cqh}.kartetext.steck .sk{font-family:'Inconsolata',monospace;font-weight:600}.kartetext.steck .sq{font-size:1.5cqh;opacity:.7;margin-top:.9cqh}
 /* 15.11.2026: Querschnitt unten, Profillinie auf der Karte */
 .kartefolie.mitprofil .kartetext{bottom:calc(var(--bar) + 29cqh)}
 .profil{position:absolute;left:4cqw;right:4cqw;bottom:calc(var(--bar) + 3cqh);height:24cqh;background:rgba(250,247,242,.93);color:var(--ink);opacity:0;transform:translateY(2cqh);transition:opacity .6s ease,transform .6s ease;z-index:4;pointer-events:none;font-family:'Inconsolata',monospace}
@@ -202,7 +204,7 @@ let KM=null,KD=null,KSTIL=null,st=0;
 function istKarte(s){return !!s&&s.classList.contains('kartefolie')}
 function stationen(s){return JSON.parse(s.dataset.stationen)}
 function K(){return istKarte(f[i])?i+'.'+st:i}
-function karteText(s){const t=s.querySelector('.kartetext'),x=stationen(s)[st].text||'';t.classList.remove('sicht');t.offsetHeight;t.textContent=x;if(x)t.classList.add('sicht')}
+function karteText(s){const t=s.querySelector('.kartetext'),o=stationen(s)[st],x=o.text||'',sb=o.steckbrief;t.classList.remove('sicht');t.offsetHeight;if(sb){const e=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));t.classList.add('steck');t.innerHTML='<div class="st">'+e(sb.titel||x)+'</div>'+(sb.zeilen||[]).map(z=>'<div class="sz"><span class="sk">'+e(z[0])+'</span><span>'+e(z[1])+'</span></div>').join('')+(sb.quelle?'<div class="sq">'+e(sb.quelle)+'</div>':'')}else{t.classList.remove('steck');t.textContent=x}if(x||sb)t.classList.add('sicht')}
 let UEBWARTE=false;
 function ueberlagerung(s){if(!KM)return;
  // 16.11.2026: Stil noch am Laden (Kacheln) -> nicht aufgeben, sondern beim nächsten Ruhezustand nachholen
@@ -239,6 +241,33 @@ function gelaende(ziel,ms,nr,fertig){const von=TERR,t0=performance.now();
   terrSet(TERR);if(x<1)requestAnimationFrame(schritt);else if(fertig)fertig()}
  if(ms<=0){TERR=ziel;terrSet(ziel);if(fertig)fertig();return}requestAnimationFrame(schritt)}
 function terrSet(v){try{KM.setTerrain({source:'dem',exaggeration:v})}catch(e){}if(K2)try{K2.setTerrain({source:'dem',exaggeration:v})}catch(e){}}
+// Freier Flug (seit 29.11.2026 Standard, von Thierry an DEB22 geprüft): Kamera in fester Höhe über Meer führen statt flyTo.
+// Dann hüpft sie über Bergen nicht, und das Relief bleibt während des Flugs stehen. Nur zwischen Stationen ab Zoom 6;
+// weite Flüge und Globus fliegen mit flyTo, aber ebenfalls ohne Absenken. Alter Flug (Relief absenken): Station
+// "flachflug": true oder URL ?flachflug.
+const FLACH_URL=/[?&]flachflug(?![a-z])/.test(location.search);
+function ctcPx(){try{const c=KM.transform.cameraToCenterDistance;if(c>0)return c}catch(e){}return 1.5*(KD.clientHeight||600)}
+function freiFlug(ziel,dauer,nr,fertig){
+ const r=Math.PI/180,ctc=ctcPx(),z0=KM.getZoom(),z1=ziel.zoom;
+ const D0=ctc/(512*Math.pow(2,z0)),D1=ctc/(512*Math.pow(2,z1));
+ const p0=KM.getPitch(),p1=ziel.pitch||0,b0=KM.getBearing();let b1=ziel.bearing||0;b1=b0+((((b1-b0)%360)+540)%360-180);
+ const pos0=KM.getFreeCameraOptions().position;
+ const T0={x:pos0.x+D0*Math.sin(p0*r)*Math.sin(b0*r),y:pos0.y-D0*Math.sin(p0*r)*Math.cos(b0*r),z:pos0.z-D0*Math.cos(p0*r)};
+ const M1=mapboxgl.MercatorCoordinate.fromLngLat(ziel.center,0),m1=M1.meterInMercatorCoordinateUnits();
+ const L=Math.hypot(M1.x-T0.x,M1.y-T0.y),Dbuckel=Math.max(0,L*0.9-Math.max(D0,D1));
+ if(Math.min(z0,z1)<6||Math.max(D0,D1)+Dbuckel>ctc/(512*64))return false;
+ const ter0=TERR,terZ=Math.min(TERR,UEBERHOEHUNG);let e1=null;const t0=performance.now();
+ function hoehe(){let h=null;try{h=KM.queryTerrainElevation(ziel.center,{exaggerated:false})}catch(e){}return h}
+ function schritt(t){if(FLUG!==nr)return;const u=Math.min(1,(t-t0)/dauer),s=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  const ex=ter0+(terZ-ter0)*s;if(Math.abs(ex-TERR)>1e-3){TERR=ex;terrSet(ex)}
+  const h=hoehe();if(h!=null)e1=e1==null?h:e1+(h-e1)*0.08;const z1m=(e1||0)*ex*m1;
+  const tx=T0.x+(M1.x-T0.x)*s,ty=T0.y+(M1.y-T0.y)*s,tz=T0.z+(z1m-T0.z)*s;
+  const D=Math.exp(Math.log(D0)+(Math.log(D1)-Math.log(D0))*s)+Dbuckel*Math.sin(Math.PI*u);
+  const p=p0+(p1-p0)*s,b=b0+(b1-b0)*s,fc=KM.getFreeCameraOptions();
+  fc.position=new mapboxgl.MercatorCoordinate(tx-D*Math.sin(p*r)*Math.sin(b*r),ty+D*Math.sin(p*r)*Math.cos(b*r),tz+D*Math.cos(p*r));
+  fc.setPitchBearing(p,b);KM.setFreeCameraOptions(fc);
+  if(u<1)requestAnimationFrame(schritt);else if(fertig)fertig()}
+ requestAnimationFrame(schritt);return true}
 // Plattengrenzen und Querschnitt (15.11.2026)
 const GFARBE={graben:'#c8584f',ruecken:'#f07a3a',sub_ok:'#26338f',sub_oo:'#9b5de5',kollision:'#151515',transform:'#ffe14d',diffus:'#2a2a2a'};
 const GNAME={graben:'Grabenbruch',ruecken:'Mittelozean. Rücken',sub_ok:'Subduktion ozean.–kont.',sub_oo:'Subduktion ozean.–ozean.',kollision:'Kollision',transform:'Transformstörung',diffus:'übrige Grenze'};
@@ -294,7 +323,11 @@ function karteFlug(s,springen){const o=stationen(s)[st];if(!KM)return;KM.stop();
  const ankunft=()=>{if(FLUG!==nr)return;gelaende(UEBERHOEHUNG,1600,nr,()=>{if(o.relief)setTimeout(()=>{if(FLUG===nr)gelaende(o.relief,3500,nr)},500);if(o.satellit&&KM.getPaintProperty('sat','raster-opacity')<1)satDeckkraft(1,2200);setTimeout(drehen,300)})};
  if(springen){satDeckkraft(0,0);KM.jumpTo(ziel);gelaende(UEBERHOEHUNG,0,nr);linieSetzen(linieZiel(s));if(o.relief)setTimeout(()=>{if(FLUG===nr)gelaende(o.relief,3500,nr)},900);if(o.satellit)satDeckkraft(1,1200);setTimeout(drehen,300)}
  else{const dauer=o.dauer||6000;if(!o.satellit)satDeckkraft(0,700);
-  gelaende(0,700,nr,()=>{if(FLUG!==nr)return;linieAnim(linieZiel(s),dauer,nr);KM.flyTo({...ziel,duration:dauer,curve:1.4,essential:true});setTimeout(ankunft,dauer+100)})}
+  const frei=!o.flachflug&&!FLACH_URL;
+  if(frei&&freiFlug(ziel,dauer,nr,ankunft))linieAnim(linieZiel(s),dauer,nr);
+  // Weite Flüge und Globus: Relief stehen lassen und normal mit flyTo fliegen (29.11.2026)
+  else if(frei){linieAnim(linieZiel(s),dauer,nr);KM.flyTo({...ziel,duration:dauer,curve:1.4,essential:true});setTimeout(ankunft,dauer+100)}
+  else gelaende(0,700,nr,()=>{if(FLUG!==nr)return;linieAnim(linieZiel(s),dauer,nr);KM.flyTo({...ziel,duration:dauer,curve:1.4,essential:true});setTimeout(ankunft,dauer+100)})}
  karteText(s);profil(s);punkteZeigen(s);const kb=s.querySelector('.kbox');if(kb)kb.classList.remove('sicht')}
 // Fluss (27.11.2026): Linie aus der GeoJSON in data-fluss, leuchtend hellblau mit dunklem Rand, liegt unter den Ortsnamen
 function flussEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){return}

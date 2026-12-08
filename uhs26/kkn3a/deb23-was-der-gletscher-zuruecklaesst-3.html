@@ -269,7 +269,8 @@ function ueberlagerung(s){if(!KM)return;
  if(s&&istKarte(s)&&!KM.getSource('ueb'))delete s.dataset.uebAkt;
  // 27.11.2026: Beim schnellen Blättern während des Vorladens wirft addSource «Style is not done loading» (Standard-Stil mit Imports) -> später nochmals
  if(u.kacheln&&!KM.getSource('ueb')){try{KM.addSource('ueb',{type:'raster',tiles:[u.kacheln],tileSize:256,maxzoom:u.max_zoom||7});
-  KM.addLayer({id:'ueb',type:'raster',source:'ueb',paint:{'raster-opacity':0,'raster-opacity-transition':{duration:1500},'raster-fade-duration':0}},KM.getLayer('linie-rand')?'linie-rand':(KM.getLayer('orte')?'orte':undefined))}
+  // 8.12.2026: im Standard-Stil in den Slot «top» und unter die Flächen, sonst verdeckt die Überlagerung deren Umriss
+  KM.addLayer(Object.assign({id:'ueb',type:'raster',source:'ueb',paint:{'raster-opacity':0,'raster-opacity-transition':{duration:1500},'raster-fade-duration':0}},/mapbox\/standard/.test(KSTIL)&&KM.getLayer('flaeche-ton')?{slot:'top'}:{}),KM.getLayer('flaeche-ton')?'flaeche-ton':(KM.getLayer('linie-rand')?'linie-rand':(KM.getLayer('orte')?'orte':undefined)))}
   catch(e){try{if(KM.getSource('ueb')&&!KM.getLayer('ueb'))KM.removeSource('ueb')}catch(e2){}if(!UEBWARTE){UEBWARTE=true;setTimeout(()=>{UEBWARTE=false;if(f[i]===s)ueberlagerung(s)},300)}return}}
  // 8.12.2026: "stationen": [1] in der Überlagerung = nur bei diesen Stationen, eingeblendet nach der Ankunft (karteFlug)
  if(KM.getLayer('ueb')){if(!u.stationen)KM.setPaintProperty('ueb','raster-opacity',u.kacheln?(u.deckkraft||.7):0);else if(!u.stationen.includes(st))KM.setPaintProperty('ueb','raster-opacity',0)}}
@@ -489,7 +490,7 @@ function flaechenEbene(){if(!KM)return;try{if(!KM.getStyle())return}catch(e){ret
  const slot=/mapbox\/standard/.test(KSTIL)?{slot:'top'}:{},aus={visibility:'none'};
  KM.addLayer(Object.assign({id:'flaeche-ton',type:'fill',source:'flaecheq',filter:['!=',['get','nurrand'],true],layout:aus,paint:{'fill-color':['get','farbe'],'fill-opacity':0,'fill-opacity-transition':{duration:900}}},slot));
  KM.addLayer(Object.assign({id:'flaeche',type:'fill',source:'flaecheq',filter:['!=',['get','nurrand'],true],layout:aus,paint:{'fill-pattern':['concat','schraff-',['to-string',['get','nr']]],'fill-opacity':0,'fill-opacity-transition':{duration:900}}},slot));
- KM.addLayer(Object.assign({id:'flaeche-rand',type:'line',source:'flaecheq',layout:Object.assign({'line-join':'round'},aus),paint:{'line-color':['get','farbe'],'line-width':2.4,'line-opacity':0,'line-opacity-transition':{duration:900}}},slot))}
+ KM.addLayer(Object.assign({id:'flaeche-rand',type:'line',source:'flaecheq',layout:Object.assign({'line-join':'round'},aus),paint:{'line-color':['get','farbe'],'line-width':2.4,'line-opacity':0,'line-opacity-transition':{duration:900}}},slot));try{if(KM.getLayer('ueb')){if(slot.slot)KM.setSlot('ueb','top');KM.moveLayer('ueb','flaeche-ton')}}catch(e){}}
 function flaechenZeigen(s){FMARK.forEach(m=>m.remove());FMARK=[];const tok=++FTOK,F=s&&s.dataset.flaechen?JSON.parse(s.dataset.flaechen):null,an=!!(KM&&F&&F.stationen.includes(st)),ids={'flaeche-ton':['fill-opacity',.22],'flaeche':['fill-opacity',.9],'flaeche-rand':['line-opacity',.95]};
  for(const id in ids){try{if(KM&&KM.getLayer(id)){KM.setPaintProperty(id,ids[id][0],0);KM.setLayoutProperty(id,'visibility',an?'visible':'none')}}catch(e){}}
  if(!an)return;setTimeout(()=>{if(tok!==FTOK)return;for(const id in ids){try{KM.setPaintProperty(id,ids[id][0],ids[id][1])}catch(e){}}

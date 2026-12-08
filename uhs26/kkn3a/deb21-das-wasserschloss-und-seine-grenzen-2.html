@@ -496,7 +496,7 @@ function sgAnim(el,nr){const gs=[...el.querySelectorAll('.sgr')],T=1500,P=350;le
  [...el.querySelectorAll('.sgring')].forEach((r,k)=>r.animate([{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'scale(1)'}],{duration:450,delay:t+k*320,fill:'forwards',easing:'ease-out'}));
  const rr=el.querySelectorAll('.sgring');rr.forEach(r=>{const c=r.querySelector('circle');r.style.transformOrigin=c.getAttribute('cx')+'px '+c.getAttribute('cy')+'px';r.style.transformBox='view-box'});
  t+=rr.length*320+300;const l2=el.querySelector('.sgli2');if(l2)l2.animate([{opacity:0},{opacity:1}],{duration:500,delay:Math.max(0,t-rr.length*320),fill:'forwards'});const li=el.querySelector('.sgli');if(li)li.animate([{opacity:0},{opacity:1}],{duration:700,delay:t,fill:'forwards'})}
-function lpZeigen(s){const el=lpBauen(s);if(!el)return;const P=JSON.parse(s.dataset.lprofil);el.classList.toggle('sicht',st>=(P.ab||0));lpPunkt(s,LIP)}
+function lpZeigen(s){if(!s.dataset.lprofil)return;const el=lpBauen(s);if(!el)return;const P=JSON.parse(s.dataset.lprofil);el.classList.toggle('sicht',st>=(P.ab||0));lpPunkt(s,LIP)}
 // 29.11.2026 Flächen: "flaechen": {"datei": "...geojson", "stationen": [1]}; Features mit nr, name, farbe, label [lon,lat].
 // Schraffur plus leichter Farbton, Rand, Etikett. Blendet nach der Ankunft ein (verzoegerung ms).
 let FMARK=[],FTOK=0;

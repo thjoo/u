@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Aufgabe 2.2 Lösung: Entwicklungsländer?</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:"Open Sans",sans-serif;color:#222}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px 6px}
+  h1{font-family:Montserrat,sans-serif;font-size:28px;margin:0}
+  .tabs button{font:600 15px "Open Sans";border:2px solid #333;background:#fff;padding:7px 14px;margin-left:8px;border-radius:6px;cursor:pointer}
+  .tabs button.on{background:#333;color:#fff}
+  #map{flex:1;min-height:0}
+  svg{width:100%;height:100%}
+  .land{fill:#ececec;stroke:#fff;stroke-width:.4}
+  .lbl{font:700 13px "Open Sans";paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+  footer{padding:6px 28px 14px;font-size:15px;min-height:46px}
+  .leg span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 6px 0 18px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <h1>Entwicklungsländer</h1>
+  </header>
+<div id="map"></div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+// id = ISO 3166 numerisch, wie in world-atlas
+const L = [
+ {id:"756",n:"Schweiz",vj:0,iwf:0,dx:-8,dy:-10},
+ {id:"233",n:"Estland",vj:0,iwf:0,dx:10,dy:-4},
+ {id:"188",n:"Costa Rica",vj:1,iwf:1,dx:-12,dy:8},
+ {id:"008",n:"Albanien",vj:0,iwf:1,dx:-6,dy:16},
+ {id:"516",n:"Namibia",vj:1,iwf:1,dx:-10,dy:0},
+ {id:"608",n:"Philippinen",vj:1,iwf:1,dx:12,dy:0},
+ {id:"392",n:"Japan",vj:0,iwf:0,dx:12,dy:0},
+ {id:"032",n:"Argentinien",vj:1,iwf:1,dx:10,dy:0},
+ {id:"887",n:"Jemen",vj:1,iwf:1,dx:8,dy:10},
+ {id:"124",n:"Kanada",vj:0,iwf:0,dx:0,dy:0},
+ {id:"643",n:"Russland",vj:0,iwf:1,dx:0,dy:0},
+ {id:"376",n:"Israel",vj:0,iwf:0,dx:-14,dy:-2},
+ {id:"706",n:"Somalia",vj:1,iwf:1,dx:12,dy:6},
+ {id:"218",n:"Ecuador",vj:1,iwf:1,dx:-12,dy:0},
+ {id:"148",n:"Tschad",vj:1,iwf:1,dx:0,dy:0},
+ {id:"036",n:"Australien",vj:0,iwf:0,dx:0,dy:0},
+ {id:"578",n:"Norwegen",vj:0,iwf:0,dx:-6,dy:-8}
+];
+const C = {neutral:"#555", rot:"#d62828", blau:"#2b6cb0"};
+const T = {
+ leer:'Die 17 Länder aus der Aufgabe. Welche habt ihr markiert, und warum?',
+ vj:'<span class="leg"><span style="background:'+C.rot+'"></span>als Entwicklungsland markiert<span style="background:'+C.neutral+'"></span>nicht markiert</span> &nbsp; Lösung aus dem Unterricht FS26. Strittig: Argentinien, Costa Rica, Albanien, Russland.',
+ iwf:'<span class="leg"><span style="background:'+C.blau+'"></span>«Advanced Economies»<span style="background:'+C.rot+'"></span>«Emerging Market and Developing Economies»</span> &nbsp; Der IWF kennt nur zwei Gruppen. Russland, Argentinien und Albanien landen in derselben Gruppe wie Tschad und Somalia.'
+};
+const svg = d3.select("#map").append("svg");
+let view="vj", proj, path, g;
+d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(w=>{
+  const feats = topojson.feature(w, w.objects.countries).features.filter(f=>f.id!=="010");
+  const byId = new Map(feats.map(f=>[f.id,f]));
+  L.forEach(l=>l.f=byId.get(l.id));
+  function draw(){
+    const el=document.getElementById("map"), W=el.clientWidth, H=el.clientHeight;
+    svg.attr("viewBox",`0 0 ${W} ${H}`); svg.selectAll("*").remove();
+    proj=d3.geoNaturalEarth1().fitExtent([[10,10],[W-10,H-10]],{type:"FeatureCollection",features:feats});
+    path=d3.geoPath(proj); g=svg.append("g");
+    g.selectAll("path.land").data(feats).join("path").attr("class","land").attr("d",path);
+    g.selectAll("path.ziel").data(L.filter(l=>l.f)).join("path").attr("class","ziel").attr("d",d=>path(d.f)).attr("stroke","#fff").attr("stroke-width",.5);
+    g.selectAll("text").data(L.filter(l=>l.f)).join("text").attr("class","lbl")
+      .attr("text-anchor",d=>d.dx>0?"start":d.dx<0?"end":"middle")
+      .attr("x",d=>{const c=d.n==="Kanada"?proj([-100,58]):d.n==="Russland"?proj([95,62]):path.centroid(d.f);return c[0]+d.dx})
+      .attr("y",d=>{const c=d.n==="Kanada"?proj([-100,58]):d.n==="Russland"?proj([95,62]):path.centroid(d.f);return c[1]+d.dy+4})
+      .text(d=>d.n);
+    paint();
+  }
+  function paint(){
+    const col=d=> view==="leer"?C.neutral : view==="vj"?(d.vj?C.rot:C.neutral) : (d.iwf?C.rot:C.blau);
+    g.selectAll("path.ziel").transition().duration(400).attr("fill",col);
+    g.selectAll("text").transition().duration(400).attr("fill",col);
+    
+  }
+  addEventListener("resize",draw); draw();
+});
+</script>
+</body>
+</html>
